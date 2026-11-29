@@ -29,7 +29,8 @@
     "status": "pending",
     "published_at": null,
     "ig_media_id": null,
-    "story_media_id": null
+    "story_media_id": null,
+    "preview_sent_at": "2026-11-29T22:58:41.916921+00:00"
   },
   "post-02": {
     "slug": "post-02-four-universal-safety-rules",
