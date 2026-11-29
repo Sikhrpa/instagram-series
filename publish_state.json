@@ -558,5 +558,29 @@
     "published_at": null,
     "ig_media_id": null,
     "story_media_id": null
+  },
+  "cm-eufy-c220-lock": {
+    "slug": "cm-eufy-c220-lock",
+    "scheduled_at_iso": "2026-11-29T09:00:00-08:00",
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "cm-reolink-argus-pt-ultra": {
+    "slug": "cm-reolink-argus-pt-ultra",
+    "scheduled_at_iso": "2026-11-29T12:00:00-08:00",
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "cm-shes-birdie-3": {
+    "slug": "cm-shes-birdie-3",
+    "scheduled_at_iso": "2026-11-29T15:00:00-08:00",
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
   }
 }
