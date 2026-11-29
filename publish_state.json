@@ -582,5 +582,29 @@
     "published_at": null,
     "ig_media_id": null,
     "story_media_id": null
+  },
+  "cm-surefire-g2x": {
+    "slug": "cm-surefire-g2x",
+    "scheduled_at_iso": "2026-11-29T09:30:00-08:00",
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "cm-blink-2k-bundle": {
+    "slug": "cm-blink-2k-bundle",
+    "scheduled_at_iso": "2026-11-29T13:00:00-08:00",
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "cm-lifestraw-3pack": {
+    "slug": "cm-lifestraw-3pack",
+    "scheduled_at_iso": "2026-11-29T16:00:00-08:00",
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
   }
 }
