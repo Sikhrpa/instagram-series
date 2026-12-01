@@ -35,7 +35,7 @@
   "post-02": {
     "slug": "post-02-four-universal-safety-rules",
     "scheduled_at_iso": "2026-12-03T17:30:00-08:00",
-    "status": "pending",
+    "status": "skipped",
     "published_at": null,
     "ig_media_id": null,
     "story_media_id": null
