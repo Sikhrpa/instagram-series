@@ -11,6 +11,7 @@ Usage:
 
 from __future__ import annotations
 
+import base64
 import csv
 import html as html_lib
 import json
@@ -34,7 +35,37 @@ from weekly_2027_data import WEEKLY_2027_POSTS  # noqa: E402
 
 WEEKLY_DIR = ROOT_DIR / "weekly-2027"
 WEEKLY_JPG_DIR = ROOT_DIR / "media" / "jpg" / "weekly-2027"
+HOLIDAY_ASSETS_DIR = ROOT_DIR / "assets" / "holidays"
 RAW_BASE = "https://raw.githubusercontent.com/Sikhrpa/instagram-series/main"
+
+HOLIDAY_PHOTO_MAP = {
+    2: "hola-mohalla-arches.jpg",     # Guru Gobind Singh Ji & Maghi
+    11: "harmandir-sunrise.jpg",      # Sikh New Year (Chet 1)
+    12: "hola-mohalla-arches.jpg",    # Hola Mohalla
+    15: "vaisakhi-anandpur.jpg",      # Vaisakhi & Khalsa Sajna Diwas
+    24: "shaheedi-candle.jpg",        # Guru Arjan Dev Ji Shaheedi
+    35: "harmandir-sunrise.jpg",      # First Parkash Sri Guru Granth Sahib Ji
+    41: "harmandir-sunrise.jpg",      # Guru Ram Das Ji & Gurgaddi Diwas
+    43: "bandi-chhor-diyas.jpg",      # Bandi Chhor Diwas
+    46: "harmandir-sunrise.jpg",      # Guru Nanak Gurpurab 2027
+    50: "shaheedi-candle.jpg",        # Guru Tegh Bahadur Ji Shaheedi
+    51: "shaheedi-candle.jpg",        # Shaheedi Week (Chaar Sahibzaade)
+}
+
+_PHOTO_CACHE: dict[str, str] = {}
+
+
+def get_holiday_photo_uri(week: int) -> str | None:
+    fname = HOLIDAY_PHOTO_MAP.get(week)
+    if not fname:
+        return None
+    if fname not in _PHOTO_CACHE:
+        p = HOLIDAY_ASSETS_DIR / fname
+        if not p.exists():
+            return None
+        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+        _PHOTO_CACHE[fname] = f"data:image/jpeg;base64,{b64}"
+    return _PHOTO_CACHE[fname]
 
 CATEGORY_META = {
     "holiday": {"label": "Major Sikh Holiday", "theme": "shaheedi", "pill_class": "", "accent": "#fbbf24"},
@@ -145,24 +176,39 @@ def build_weekly_post_html(item: dict) -> str:
     point_title_color = "#0f172a" if is_light else "#ffffff"
 
     if item["is_holiday"]:
-        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=146, is_light=is_light)
+        photo_uri = get_holiday_photo_uri(item["week"])
+        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=104 if photo_uri else 146, is_light=True if photo_uri else is_light)
+        border_col = "rgba(217,119,6,0.65)" if is_light else "rgba(251,191,36,0.55)"
+        shadow_css = "0 14px 32px rgba(15,23,42,0.18)" if is_light else "0 16px 38px rgba(0,0,0,0.5)"
+        hero_visual = (
+            f"""<div style="position:relative;width:100%;margin-bottom:36px;">
+                  <div style="width:100%;height:280px;border-radius:22px;overflow:hidden;border:2px solid {border_col};box-shadow:{shadow_css};position:relative;">
+                    <img src="{photo_uri}" alt="{html_lib.escape(item['title'])}" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,14,26,0.08) 0%,rgba(9,14,26,0.58) 100%);"></div>
+                  </div>
+                  <div style="position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,0.45);">
+                    {emblem}
+                  </div>
+                </div>"""
+            if photo_uri
+            else emblem
+        )
         point_cards = "\n".join(
-            f"""<div class="card card-gold" style="padding:15px 20px;text-align:left;">
-                  <div class="gold" style="font-size:16.5px;font-weight:900;">{html_lib.escape(h)}</div>
-                  <p class="body-sm" style="margin-top:3px;font-size:17px;">{html_lib.escape(d)}</p>
+            f"""<div class="card card-gold" style="padding:13px 18px;text-align:left;">
+                  <div class="gold" style="font-size:16px;font-weight:900;">{html_lib.escape(h)}</div>
+                  <p class="body-sm" style="margin-top:2px;font-size:16px;line-height:1.36;">{html_lib.escape(d)}</p>
                 </div>"""
             for h, d in item["points"]
         )
         body = f"""
-        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
-          {emblem}
-          <div class="eyebrow">{html_lib.escape(item['eyebrow'])}</div>
-          <h1 class="h1-lg" style="font-size:42px;max-width:920px;">{html_lib.escape(item['title'])}</h1>
-          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:3.5px solid #d97706;padding:14px 22px;">
-            <div class="gurmukhi-serif" style="font-size:25px;font-weight:700;color:{pa_color};">{html_lib.escape(item['pa_line'])}</div>
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+          {hero_visual}
+          <div class="eyebrow" style="font-size:15.5px;">{html_lib.escape(item['eyebrow'])}</div>
+          <h1 class="h1-lg" style="font-size:38px;max-width:920px;line-height:1.12;">{html_lib.escape(item['title'])}</h1>
+          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:3.5px solid #d97706;padding:11px 20px;">
+            <div class="gurmukhi-serif" style="font-size:23px;font-weight:700;color:{pa_color};line-height:1.5;">{html_lib.escape(item['pa_line'])}</div>
           </div>
-          <p class="body-sm" style="max-width:880px;font-size:19px;color:{summary_color};">{html_lib.escape(item['summary'])}</p>
-          <div class="stack-sm" style="width:100%;gap:10px;">
+          <div class="stack-sm" style="width:100%;gap:9px;">
             {point_cards}
           </div>
         </div>
@@ -256,30 +302,45 @@ def build_weekly_story_html(item: dict) -> str:
     sticker_url_color = "#1e3a8a" if is_light else "#93c5fd"
 
     if item["is_holiday"]:
-        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=255, is_light=is_light)
+        photo_uri = get_holiday_photo_uri(item["week"])
+        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=134 if photo_uri else 255, is_light=True if photo_uri else is_light)
+        border_col = "rgba(217,119,6,0.65)" if is_light else "rgba(251,191,36,0.55)"
+        shadow_css = "0 16px 36px rgba(15,23,42,0.18)" if is_light else "0 18px 44px rgba(0,0,0,0.55)"
+        hero_story_visual = (
+            f"""<div style="position:relative;width:100%;margin-bottom:48px;">
+                  <div style="width:100%;height:390px;border-radius:26px;overflow:hidden;border:2.5px solid {border_col};box-shadow:{shadow_css};position:relative;">
+                    <img src="{photo_uri}" alt="{html_lib.escape(item['title'])}" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,14,26,0.06) 0%,rgba(9,14,26,0.55) 100%);"></div>
+                  </div>
+                  <div style="position:absolute;left:50%;bottom:-56px;transform:translateX(-50%);border-radius:50%;box-shadow:0 10px 28px rgba(0,0,0,0.48);">
+                    {emblem}
+                  </div>
+                </div>"""
+            if photo_uri
+            else emblem
+        )
         pillar_boxes = "\n".join(
-            f"""<div class="card card-gold" style="padding:20px 24px;text-align:left;width:100%;">
-                  <div class="gold" style="font-size:20px;font-weight:900;">{html_lib.escape(h)}</div>
-                  <p class="body-sm" style="margin-top:4px;font-size:19px;">{html_lib.escape(d)}</p>
+            f"""<div class="card card-gold" style="padding:17px 22px;text-align:left;width:100%;">
+                  <div class="gold" style="font-size:19px;font-weight:900;">{html_lib.escape(h)}</div>
+                  <p class="body-sm" style="margin-top:3px;font-size:18px;">{html_lib.escape(d)}</p>
                 </div>"""
             for h, d in item["points"]
         )
         body = f"""
-        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;">
-          <div class="gurmukhi-serif" style="font-size:26px;font-weight:700;color:{pa_greeting_color};">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;">
+          <div class="gurmukhi-serif" style="font-size:25px;font-weight:700;color:{pa_greeting_color};">
             ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹਿ
           </div>
-          {svg_dignified_divider()}
-          {emblem}
+          {hero_story_visual}
           <div class="reel-badge">{html_lib.escape(item['date_display'])}</div>
-          <h1 class="h1-lg" style="font-size:52px;">{html_lib.escape(item['title'])}</h1>
-          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:4px solid #d97706;padding:20px 26px;">
-            <div class="gurmukhi-serif" style="font-size:29px;font-weight:700;color:{pa_banner_color};">{html_lib.escape(item['pa_line'])}</div>
+          <h1 class="h1-lg" style="font-size:48px;">{html_lib.escape(item['title'])}</h1>
+          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:4px solid #d97706;padding:17px 24px;">
+            <div class="gurmukhi-serif" style="font-size:27px;font-weight:700;color:{pa_banner_color};">{html_lib.escape(item['pa_line'])}</div>
           </div>
-          <div class="stack-sm" style="width:100%;gap:12px;">
+          <div class="stack-sm" style="width:100%;gap:11px;">
             {pillar_boxes}
           </div>
-          <div class="pa-text-md" style="margin-top:4px;">ਸਰਬੱਤ ਦਾ ਭਲਾ &nbsp;•&nbsp; ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ!</div>
+          <div class="pa-text-md" style="margin-top:2px;">ਸਰਬੱਤ ਦਾ ਭਲਾ &nbsp;•&nbsp; ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ!</div>
         </div>
         """
         return build_slide_html(
@@ -943,7 +1004,9 @@ def main() -> int:
         context = browser.new_context(device_scale_factor=1)
         page = context.new_page()
 
-        for item in WEEKLY_2027_POSTS:
+        holidays_only = "--holidays-only" in sys.argv
+        targets = [x for x in WEEKLY_2027_POSTS if x["is_holiday"]] if holidays_only else WEEKLY_2027_POSTS
+        for item in targets:
             out_dir = WEEKLY_DIR / item["slug"]
             out_dir.mkdir(parents=True, exist_ok=True)
             jpg_dir = WEEKLY_JPG_DIR / item["slug"]
