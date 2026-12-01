@@ -122,16 +122,26 @@ def build_product_story_body(
     specs: list[tuple[str, str]],
     cta_label: str,
     cta_subtext: str,
+    theme: str = "royal",
 ) -> str:
+    is_light = theme == "light"
+    label_color = "#b45309" if is_light else "#fbbf24"
+    detail_color = "#0f172a" if is_light else "#f1f5f9"
+    card_extra = (
+        "background:#f8fafc;border:2px solid #e2e8f0;box-shadow:0 4px 12px rgba(15,23,42,0.05);"
+        if is_light
+        else ""
+    )
+
     spec_cards = []
     for label, detail in specs[:4]:
         spec_cards.append(
             f"""
-            <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:5px;">
-              <div style="font-size:14px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;text-transform:uppercase;">
+            <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:5px;{card_extra}">
+              <div style="font-size:14px;font-weight:900;letter-spacing:0.08em;color:{label_color};text-transform:uppercase;">
                 {html.escape(label)}
               </div>
-              <div style="font-size:20px;font-weight:700;line-height:1.3;color:#f1f5f9;">
+              <div style="font-size:20px;font-weight:700;line-height:1.3;color:{detail_color};">
                 {html.escape(detail)}
               </div>
             </div>
@@ -166,7 +176,7 @@ def build_product_story_body(
         price_html = f"""
         <div style="position:absolute;bottom:16px;left:18px;background:#0f172a;color:#ffffff;
                     padding:10px 22px;border-radius:18px;border:2px solid #fbbf24;
-                    box-shadow:0 10px 26px rgba(15,23,42,0.35);display:flex;align-items:baseline;">
+                    box-shadow:0 10px 26px rgba(15,23,42,0.22);display:flex;align-items:baseline;">
           <span style="font-size:38px;font-weight:900;letter-spacing:-0.02em;color:#fbbf24;">
             {html.escape(price)}
           </span>
@@ -178,7 +188,78 @@ def build_product_story_body(
     if price and price_note:
         disclosure_text = f"{price_note} • {DISCLOSURE_SLIDE}"
 
+    light_css = (
+        """
+        <style>
+          .canvas.theme-light {
+            background: #ffffff !important;
+            color: #0f172a !important;
+          }
+          .canvas.theme-light::before {
+            background-image:
+              linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px) !important;
+          }
+          .canvas.theme-light::after {
+            display: none !important;
+          }
+          .canvas.theme-light .slide-header {
+            border-bottom: 1px solid #e2e8f0 !important;
+          }
+          .canvas.theme-light .brand-name { color: #0f172a !important; }
+          .canvas.theme-light .brand-sub { color: #b45309 !important; }
+          .canvas.theme-light .pill {
+            background: #fffbeb !important;
+            color: #92400e !important;
+            border: 1.5px solid #f59e0b !important;
+          }
+          .canvas.theme-light .slide-counter {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border: 1.5px solid #cbd5e1 !important;
+          }
+          .canvas.theme-light .slide-counter span {
+            color: #0f172a !important;
+          }
+          .canvas.theme-light .eyebrow { color: #b45309 !important; }
+          .canvas.theme-light .eyebrow::before { background: #d97706 !important; }
+          .canvas.theme-light .h1-hero { color: #0f172a !important; }
+          .canvas.theme-light .h1-hero .gold { color: #d97706 !important; }
+          .canvas.theme-light .sticker-zone {
+            background: #fffbeb !important;
+            border: 2.5px dashed #d97706 !important;
+          }
+          .canvas.theme-light .slide-footer {
+            border-top: 1px solid #e2e8f0 !important;
+            color: #475569 !important;
+          }
+          .canvas.theme-light .footer-url { color: #b45309 !important; }
+          .canvas.theme-light .footer-swipe {
+            background: #0f172a !important;
+            color: #fbbf24 !important;
+            border: 1.5px solid #0f172a !important;
+          }
+        </style>
+        """
+        if is_light
+        else ""
+    )
+
+    frame_style = (
+        "position:relative;width:100%;height:560px;background:#ffffff;border-radius:28px;"
+        "border:2px solid #e2e8f0;box-shadow:0 18px 40px rgba(15,23,42,0.08);"
+        "display:flex;align-items:center;justify-content:center;padding:34px 44px 56px;overflow:hidden;"
+        if is_light
+        else "position:relative;width:100%;height:560px;background:#ffffff;border-radius:28px;"
+        "border:3px solid rgba(251,191,36,0.75);box-shadow:0 22px 48px rgba(0,0,0,0.45);"
+        "display:flex;align-items:center;justify-content:center;padding:34px 44px 56px;overflow:hidden;"
+    )
+    cta_sub_color = "#b45309" if is_light else "#fbbf24"
+    cta_main_color = "#0f172a" if is_light else "#ffffff"
+    disc_color = "#64748b" if is_light else "#94a3b8"
+
     return f"""
+    {light_css}
     <div style="display:flex;flex-direction:column;gap:22px;width:100%;">
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;">
         <div class="eyebrow" style="font-size:18px;">{html.escape(eyebrow)}</div>
@@ -187,15 +268,13 @@ def build_product_story_body(
         </h1>
       </div>
 
-      <div style="position:relative;width:100%;height:560px;background:#ffffff;border-radius:28px;
-                  border:3px solid rgba(251,191,36,0.75);box-shadow:0 22px 48px rgba(0,0,0,0.45);
-                  display:flex;align-items:center;justify-content:center;padding:34px 44px 56px;overflow:hidden;">
+      <div style="{frame_style}">
         <img src="{image_data_uri}" alt="{html.escape(title)}"
              style="max-width:100%;max-height:100%;object-fit:contain;display:block;"/>
         <div style="position:absolute;top:18px;right:20px;background:#dc2626;color:#ffffff;
                     font-size:22px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;
                     padding:9px 20px;border-radius:999px;border:2px solid #fca5a5;
-                    box-shadow:0 8px 20px rgba(220,38,38,0.45);">
+                    box-shadow:0 8px 20px rgba(220,38,38,0.35);">
           {html.escape(discount)}
         </div>
         {price_html}
@@ -205,13 +284,13 @@ def build_product_story_body(
       {specs_grid}
 
       <div class="sticker-zone" style="width:100%;min-height:142px;padding:18px 24px;gap:6px;">
-        <div style="font-size:15px;font-weight:900;letter-spacing:0.12em;color:#fbbf24;text-transform:uppercase;">
+        <div style="font-size:15px;font-weight:900;letter-spacing:0.12em;color:{cta_sub_color};text-transform:uppercase;">
           {html.escape(cta_subtext)}
         </div>
-        <div style="font-size:28px;font-weight:900;color:#ffffff;">{html.escape(cta_label)}</div>
+        <div style="font-size:28px;font-weight:900;color:{cta_main_color};">{html.escape(cta_label)}</div>
       </div>
 
-      <div style="font-size:14px;line-height:1.4;color:#94a3b8;text-align:center;max-width:900px;margin:0 auto;">
+      <div style="font-size:14px;line-height:1.4;color:{disc_color};text-align:center;max-width:900px;margin:0 auto;">
         {html.escape(disclosure_text)}
       </div>
     </div>
@@ -242,6 +321,7 @@ def render_deal_story(args: argparse.Namespace) -> int:
         specs=specs,
         cta_label=args.cta_label,
         cta_subtext=args.cta_subtext,
+        theme=args.theme,
     )
 
     # Audit visible text (without the base64 payload) against Meta policy guardrails

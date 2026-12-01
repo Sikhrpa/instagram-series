@@ -607,5 +607,11 @@
     "published_at": null,
     "ig_media_id": null,
     "story_media_id": null
+  },
+  "posts": {
+    "deal-pelican-m40": {
+      "status": "paused",
+      "reason": "Manual Instagram Story with native Link Sticker"
+    }
   }
 }
