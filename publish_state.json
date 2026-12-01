@@ -26,9 +26,9 @@
   "post-01": {
     "slug": "post-01-meet-sikhrpa-givingtuesday",
     "scheduled_at_iso": "2026-12-01T11:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-01T19:11:24.462790+00:00",
+    "ig_media_id": "18112005959239440",
     "story_media_id": null,
     "preview_sent_at": "2026-11-29T22:58:41.916921+00:00"
   },
@@ -613,5 +613,13 @@
       "status": "paused",
       "reason": "Manual Instagram Story with native Link Sticker"
     }
+  },
+  "deal-pelican-m40": {
+    "slug": "deal-pelican-m40",
+    "scheduled_at_iso": null,
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
   }
 }
