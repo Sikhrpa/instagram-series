@@ -714,6 +714,187 @@ html, body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* ==========================================================================
+   CRISP EDITORIAL LIGHT / WHITE THEME (Alternating 2027 Even Weeks)
+   ========================================================================== */
+.canvas.theme-light {
+  color: #0f172a;
+  background:
+    radial-gradient(ellipse 85% 50% at 88% 6%, rgba(30, 58, 138, 0.08) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 70% 45% at 10% 94%, rgba(217, 119, 6, 0.10) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(170deg, #ffffff 0%, #f8fafc 55%, #ffffff 100%);
+}
+
+.canvas.theme-light::before {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.036) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
+}
+
+.canvas.theme-light .slide-header {
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+.canvas.theme-light .brand-name {
+  color: #0f172a;
+}
+
+.canvas.theme-light .brand-sub {
+  color: #b45309;
+}
+
+.canvas.theme-light .brand-logo {
+  border-color: #d97706;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+.canvas.theme-light .pill {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #92400e;
+}
+
+.canvas.theme-light .pill-blue {
+  background: #dbeafe;
+  border-color: rgba(30, 58, 138, 0.35);
+  color: #1e3a8a;
+}
+
+.canvas.theme-light .pill-red {
+  background: #fee2e2;
+  border-color: rgba(185, 28, 28, 0.35);
+  color: #991b1b;
+}
+
+.canvas.theme-light .pill-emerald {
+  background: #d1fae5;
+  border-color: rgba(5, 150, 105, 0.35);
+  color: #065f46;
+}
+
+.canvas.theme-light .slide-counter {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+.canvas.theme-light .slide-counter span {
+  color: #1e3a8a;
+}
+
+.canvas.theme-light .eyebrow {
+  color: #b45309;
+}
+
+.canvas.theme-light .eyebrow::before {
+  background: #d97706;
+}
+
+.canvas.theme-light .h1-hero,
+.canvas.theme-light .h1-lg,
+.canvas.theme-light .h2-title,
+.canvas.theme-light .h3-title {
+  color: #0f172a;
+}
+
+.canvas.theme-light .gold { color: #b45309; }
+.canvas.theme-light .blue-lt { color: #1e3a8a; }
+.canvas.theme-light .lead,
+.canvas.theme-light .body-text,
+.canvas.theme-light .body-sm {
+  color: #334155;
+}
+
+.canvas.theme-light .pa-banner {
+  background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%);
+  border: 1px solid rgba(217, 119, 6, 0.42);
+  border-left: 6px solid #d97706;
+}
+
+.canvas.theme-light .pa-text-lg,
+.canvas.theme-light .pa-text-md,
+.canvas.theme-light .pa-text-sm {
+  color: #78350f;
+}
+
+.canvas.theme-light .card {
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.11);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.canvas.theme-light .card-gold {
+  background: linear-gradient(155deg, #fffbeb 0%, #ffffff 72%);
+  border-color: rgba(217, 119, 6, 0.42);
+}
+
+.canvas.theme-light .card-blue {
+  background: linear-gradient(155deg, #eff6ff 0%, #ffffff 78%);
+  border-color: rgba(30, 58, 138, 0.25);
+}
+
+.canvas.theme-light .card-emerald {
+  background: linear-gradient(155deg, #ecfdf5 0%, #ffffff 78%);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.canvas.theme-light .card-red {
+  background: linear-gradient(155deg, #fef2f2 0%, #ffffff 78%);
+  border-color: rgba(220, 38, 38, 0.32);
+}
+
+.canvas.theme-light .num-badge {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+}
+
+.canvas.theme-light .num-badge-red {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+}
+
+.canvas.theme-light .check-list li {
+  color: #1e293b;
+}
+
+.canvas.theme-light .icon-ok {
+  background: #d1fae5;
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.4);
+}
+
+.canvas.theme-light .reel-badge {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.canvas.theme-light .sticker-zone {
+  background: #f8fafc;
+  border-color: rgba(30, 58, 138, 0.45);
+}
+
+.canvas.theme-light .disclaimer-note {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #475569;
+}
+
+.canvas.theme-light .slide-footer {
+  border-top-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+.canvas.theme-light .footer-url {
+  color: #1e3a8a;
+}
+
+.canvas.theme-light .footer-swipe {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fef3c7;
+}
 """
 
 

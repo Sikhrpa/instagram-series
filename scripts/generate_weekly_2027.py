@@ -19,6 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -32,6 +33,7 @@ from styles import ROOT_DIR, build_slide_html, get_logo_data_uri  # noqa: E402
 from weekly_2027_data import WEEKLY_2027_POSTS  # noqa: E402
 
 WEEKLY_DIR = ROOT_DIR / "weekly-2027"
+WEEKLY_JPG_DIR = ROOT_DIR / "media" / "jpg" / "weekly-2027"
 RAW_BASE = "https://raw.githubusercontent.com/Sikhrpa/instagram-series/main"
 
 CATEGORY_META = {
@@ -81,8 +83,11 @@ def build_caption(item: dict) -> str:
     )
 
 
-def svg_holiday_emblem(symbol: str = "ikonkar", size: int = 190) -> str:
+def svg_holiday_emblem(symbol: str = "ikonkar", size: int = 190, *, is_light: bool = False) -> str:
     """Unclipped golden SVG emblem (Ik Onkar or ceremonial Khanda starlight) for Holiday posts & Stories."""
+    circle_fill = "#0f172a" if is_light else "rgba(217,119,6,0.14)"
+    circle_stroke = "#d97706" if is_light else "rgba(251,191,36,0.65)"
+    inner_stroke = "rgba(251,191,36,0.35)" if is_light else "rgba(251,191,36,0.22)"
     if symbol == "khanda":
         return f"""
         <svg viewBox="0 0 240 240" width="{size}" height="{size}" overflow="visible" xmlns="http://www.w3.org/2000/svg">
@@ -93,8 +98,8 @@ def svg_holiday_emblem(symbol: str = "ikonkar", size: int = 190) -> str:
               <stop offset="100%" stop-color="#d97706"/>
             </linearGradient>
           </defs>
-          <circle cx="120" cy="120" r="108" fill="rgba(217,119,6,0.12)" stroke="rgba(251,191,36,0.6)" stroke-width="2.5"/>
-          <circle cx="120" cy="120" r="94" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <circle cx="120" cy="120" r="108" fill="{circle_fill}" stroke="{circle_stroke}" stroke-width="3"/>
+          <circle cx="120" cy="120" r="94" fill="none" stroke="{inner_stroke}" stroke-width="1.5" stroke-dasharray="5 6"/>
           <!-- Clean dignified geometric Khanda emblem -->
           <g fill="url(#hkGold)">
             <!-- Central double-edged Khanda -->
@@ -120,21 +125,27 @@ def svg_holiday_emblem(symbol: str = "ikonkar", size: int = 190) -> str:
           <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#d97706" flood-opacity="0.45"/>
         </filter>
       </defs>
-      <circle cx="130" cy="130" r="116" fill="rgba(217,119,6,0.14)" stroke="rgba(251,191,36,0.65)" stroke-width="2.5"/>
-      <circle cx="130" cy="130" r="102" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.5" stroke-dasharray="5 6"/>
+      <circle cx="130" cy="130" r="116" fill="{circle_fill}" stroke="{circle_stroke}" stroke-width="3"/>
+      <circle cx="130" cy="130" r="102" fill="none" stroke="{inner_stroke}" stroke-width="1.5" stroke-dasharray="5 6"/>
       <text x="130" y="168" text-anchor="middle" fill="url(#ikG27)" filter="url(#ikGl27)"
             font-family="'Noto Serif Gurmukhi', 'Noto Sans Gurmukhi', serif" font-size="104" font-weight="700">ੴ</text>
     </svg>"""
 
 
 def build_weekly_post_html(item: dict) -> str:
-    """Build 4:5 (1080x1350) feed post HTML."""
+    """Build 4:5 (1080x1350) feed post HTML (odd weeks = dark blue, even weeks = crisp white)."""
     meta = CATEGORY_META[item["category"]]
     short_url = item["url"].replace("https://", "").rstrip("/")
     week_label = f"W{item['week']:02d} • 2027"
+    is_light = (item["week"] % 2 == 0)
+
+    pa_color = "#78350f" if is_light else "#fef3c7"
+    summary_color = "#334155" if is_light else "#e2e8f0"
+    summary_muted = "#334155" if is_light else "#cbd5e1"
+    point_title_color = "#0f172a" if is_light else "#ffffff"
 
     if item["is_holiday"]:
-        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=146)
+        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=146, is_light=is_light)
         point_cards = "\n".join(
             f"""<div class="card card-gold" style="padding:15px 20px;text-align:left;">
                   <div class="gold" style="font-size:16.5px;font-weight:900;">{html_lib.escape(h)}</div>
@@ -147,10 +158,10 @@ def build_weekly_post_html(item: dict) -> str:
           {emblem}
           <div class="eyebrow">{html_lib.escape(item['eyebrow'])}</div>
           <h1 class="h1-lg" style="font-size:42px;max-width:920px;">{html_lib.escape(item['title'])}</h1>
-          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:3.5px solid #f59e0b;padding:14px 22px;">
-            <div class="gurmukhi-serif" style="font-size:25px;font-weight:700;color:#fef3c7;">{html_lib.escape(item['pa_line'])}</div>
+          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:3.5px solid #d97706;padding:14px 22px;">
+            <div class="gurmukhi-serif" style="font-size:25px;font-weight:700;color:{pa_color};">{html_lib.escape(item['pa_line'])}</div>
           </div>
-          <p class="body-sm" style="max-width:880px;font-size:19px;color:#e2e8f0;">{html_lib.escape(item['summary'])}</p>
+          <p class="body-sm" style="max-width:880px;font-size:19px;color:{summary_color};">{html_lib.escape(item['summary'])}</p>
           <div class="stack-sm" style="width:100%;gap:10px;">
             {point_cards}
           </div>
@@ -165,7 +176,7 @@ def build_weekly_post_html(item: dict) -> str:
             slide_label=week_label,
             footer_url=short_url,
             footer_right="SAVE & SHARE",
-            theme="shaheedi",
+            theme="light" if is_light else "shaheedi",
         )
 
     # Educational / Community / Trauma / Compliance / Marksmanship 4:5 Card
@@ -186,7 +197,7 @@ def build_weekly_post_html(item: dict) -> str:
         f"""<div class="card {card_cls if idx == 0 else ''} row" style="padding:17px 22px;gap:16px;">
               <div class="{badge_cls}" style="width:42px;height:42px;font-size:20px;">{idx + 1}</div>
               <div>
-                <div style="font-size:21px;font-weight:800;color:#ffffff;">{html_lib.escape(h)}</div>
+                <div style="font-size:21px;font-weight:800;color:{point_title_color};">{html_lib.escape(h)}</div>
                 <p class="body-sm" style="font-size:17.5px;margin-top:2px;">{html_lib.escape(d)}</p>
               </div>
             </div>"""
@@ -211,7 +222,7 @@ def build_weekly_post_html(item: dict) -> str:
     <div class="pa-banner" style="padding:14px 20px;">
       <div class="pa-text-sm" style="font-size:20px;">{html_lib.escape(item['pa_line'])}</div>
     </div>
-    <p class="body-sm" style="font-size:19.5px;color:#cbd5e1;">{html_lib.escape(item['summary'])}</p>
+    <p class="body-sm" style="font-size:19.5px;color:{summary_muted};">{html_lib.escape(item['summary'])}</p>
     <div class="stack-sm" style="gap:11px;">
       {points_html}
     </div>
@@ -226,19 +237,26 @@ def build_weekly_post_html(item: dict) -> str:
         slide_label=week_label,
         footer_url=short_url,
         footer_right="SAVE & SHARE",
-        theme=meta["theme"],
+        theme="light" if is_light else meta["theme"],
     )
 
 
 def build_weekly_story_html(item: dict) -> str:
-    """Build 9:16 (1080x1920) companion Instagram Story HTML respecting Story safe zones."""
+    """Build 9:16 (1080x1920) companion Instagram Story HTML (odd weeks = dark blue, even weeks = crisp white)."""
     logo = get_logo_data_uri()
     meta = CATEGORY_META[item["category"]]
     short_url = item["url"].replace("https://", "").rstrip("/")
     week_label = f"STORY • W{item['week']:02d}"
+    is_light = (item["week"] % 2 == 0)
+
+    pa_greeting_color = "#92400e" if is_light else "#fde68a"
+    pa_banner_color = "#78350f" if is_light else "#fef3c7"
+    sticker_head_color = "#b45309" if is_light else "#fbbf24"
+    sticker_body_color = "#0f172a" if is_light else "#ffffff"
+    sticker_url_color = "#1e3a8a" if is_light else "#93c5fd"
 
     if item["is_holiday"]:
-        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=255)
+        emblem = svg_holiday_emblem(item.get("holiday_symbol", "ikonkar"), size=255, is_light=is_light)
         pillar_boxes = "\n".join(
             f"""<div class="card card-gold" style="padding:20px 24px;text-align:left;width:100%;">
                   <div class="gold" style="font-size:20px;font-weight:900;">{html_lib.escape(h)}</div>
@@ -248,15 +266,15 @@ def build_weekly_story_html(item: dict) -> str:
         )
         body = f"""
         <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;">
-          <div class="gurmukhi-serif" style="font-size:26px;font-weight:700;color:#fde68a;">
+          <div class="gurmukhi-serif" style="font-size:26px;font-weight:700;color:{pa_greeting_color};">
             ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹਿ
           </div>
           {svg_dignified_divider()}
           {emblem}
           <div class="reel-badge">{html_lib.escape(item['date_display'])}</div>
           <h1 class="h1-lg" style="font-size:52px;">{html_lib.escape(item['title'])}</h1>
-          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:4px solid #f59e0b;padding:20px 26px;">
-            <div class="gurmukhi-serif" style="font-size:29px;font-weight:700;color:#fef3c7;">{html_lib.escape(item['pa_line'])}</div>
+          <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:4px solid #d97706;padding:20px 26px;">
+            <div class="gurmukhi-serif" style="font-size:29px;font-weight:700;color:{pa_banner_color};">{html_lib.escape(item['pa_line'])}</div>
           </div>
           <div class="stack-sm" style="width:100%;gap:12px;">
             {pillar_boxes}
@@ -272,7 +290,7 @@ def build_weekly_story_html(item: dict) -> str:
             slide_label=week_label,
             footer_url=short_url,
             footer_right="SHARE WITH SANGAT",
-            theme="shaheedi",
+            theme="light" if is_light else "shaheedi",
             frame_variant="story-frame",
         )
 
@@ -296,7 +314,7 @@ def build_weekly_story_html(item: dict) -> str:
       <img class="brand-logo" style="width:112px;height:112px;border-width:3px;" src="{logo}" alt="SikhRPA"/>
       <div class="reel-badge">{html_lib.escape(item['story_hook'])}</div>
       <h1 class="h1-lg" style="font-size:52px;">{html_lib.escape(item['title'])}</h1>
-      <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:4px solid #f59e0b;padding:18px 24px;">
+      <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:4px solid #d97706;padding:18px 24px;">
         <div class="pa-text-md" style="font-size:24px;">{html_lib.escape(item['pa_line'])}</div>
       </div>
       <div class="card card-blue" style="width:100%;text-align:left;padding:24px 26px;">
@@ -305,11 +323,11 @@ def build_weekly_story_html(item: dict) -> str:
         </ul>
       </div>
       <div class="sticker-zone" style="width:100%;min-height:245px;">
-        <div style="font-size:18px;font-weight:900;letter-spacing:0.12em;color:#fbbf24;">{sticker_copy[0]}</div>
-        <div style="font-size:26px;font-weight:800;color:#ffffff;max-width:740px;line-height:1.38;">
+        <div style="font-size:18px;font-weight:900;letter-spacing:0.12em;color:{sticker_head_color};">{sticker_copy[0]}</div>
+        <div style="font-size:26px;font-weight:800;color:{sticker_body_color};max-width:740px;line-height:1.38;">
           {sticker_copy[1]}
         </div>
-        <div style="font-size:21px;font-weight:800;color:#93c5fd;margin-top:6px;">{short_url}</div>
+        <div style="font-size:21px;font-weight:800;color:{sticker_url_color};margin-top:6px;">{short_url}</div>
       </div>
       <div class="pa-text-sm" style="font-size:21px;">ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ! — Stay Safe, Be Responsible!</div>
     </div>
@@ -323,7 +341,7 @@ def build_weekly_story_html(item: dict) -> str:
         slide_label=week_label,
         footer_url=short_url,
         footer_right="TAP LINK STICKER ↑",
-        theme=meta["theme"],
+        theme="light" if is_light else meta["theme"],
         frame_variant="story-frame",
     )
 
@@ -928,6 +946,8 @@ def main() -> int:
         for item in WEEKLY_2027_POSTS:
             out_dir = WEEKLY_DIR / item["slug"]
             out_dir.mkdir(parents=True, exist_ok=True)
+            jpg_dir = WEEKLY_JPG_DIR / item["slug"]
+            jpg_dir.mkdir(parents=True, exist_ok=True)
 
             # Write ready-to-paste caption.txt
             cap = build_caption(item)
@@ -937,6 +957,7 @@ def main() -> int:
                 f"Schedule: {item['date_display']} • {item['time_tz']}\n"
                 f"Category: {CATEGORY_META[item['category']]['label']}"
                 f"{' (MAJOR SIKH HOLIDAY)' if item['is_holiday'] else ''}\n"
+                f"Theme:    {'Light / White' if item['week'] % 2 == 0 else 'Dark Navy / Blue'}\n"
                 f"Link:     {item['url']}\n"
                 f"Files:    post.png (1080x1350 4:5), story.png (1080x1920 9:16)\n"
                 f"========================================================================\n\n"
@@ -949,7 +970,7 @@ def main() -> int:
             )
             (out_dir / "caption.txt").write_text(caption_txt, encoding="utf-8")
 
-            # Render 4:5 Feed Post + 9:16 Companion Story
+            # Render 4:5 Feed Post + 9:16 Companion Story (PNG + Graph-API sRGB JPEG)
             for fname, w, h, html_str in [
                 ("post.png", 1080, 1350, build_weekly_post_html(item)),
                 ("story.png", 1080, 1920, build_weekly_story_html(item)),
@@ -966,10 +987,15 @@ def main() -> int:
                 )
                 if metrics["c"] > 2 or metrics["b"] > 2:
                     overflows.append(f"{item['slug']}/{fname}: canvas={metrics['c']}px, body={metrics['b']}px")
-                page.screenshot(path=str(out_dir / fname), type="png", full_page=False)
+                png_out = out_dir / fname
+                page.screenshot(path=str(png_out), type="png", full_page=False)
+                jpg_out = jpg_dir / Path(fname).with_suffix(".jpg").name
+                with Image.open(png_out) as im:
+                    im.convert("RGB").save(jpg_out, format="JPEG", quality=94, optimize=True, subsampling=0)
                 rendered += 1
 
-            print(f"  [Week {item['week']:02d}/52] Rendered {item['slug']} (post.png + story.png)")
+            theme_tag = "WHITE" if item["week"] % 2 == 0 else "BLUE "
+            print(f"  [Week {item['week']:02d}/52 • {theme_tag}] Rendered {item['slug']} (PNG + JPG)")
 
         browser.close()
 
