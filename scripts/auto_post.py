@@ -74,10 +74,11 @@ def load_state(manifest: dict) -> dict:
     for p in manifest["posts"]:
         pid = p["post_id"]
         if pid not in existing:
+            sched = p.get("scheduled_at_iso")
             existing[pid] = {
-                "slug": p["slug"],
-                "scheduled_at_iso": p["scheduled_at_iso"],
-                "status": "pending",
+                "slug": p.get("slug", pid),
+                "scheduled_at_iso": sched,
+                "status": "pending" if sched else "paused",
                 "published_at": None,
                 "ig_media_id": None,
                 "story_media_id": None,
@@ -392,12 +393,17 @@ def print_status(manifest: dict, state: dict) -> None:
     for p in manifest["posts"]:
         st = state.get(p["post_id"], {})
         status = st.get("status", "pending")
-        due_dt = datetime.fromisoformat(p["scheduled_at_iso"]).astimezone(timezone.utc)
-        due_flag = " (DUE)" if (status != "published" and now_utc >= due_dt) else ""
+        sched = p.get("scheduled_at_iso")
+        due_flag = ""
+        if sched:
+            due_dt = datetime.fromisoformat(sched).astimezone(timezone.utc)
+            if status not in ("published", "paused", "skipped") and now_utc >= due_dt:
+                due_flag = " (DUE)"
+        ptype = (p.get("publish_type") or p.get("format") or "manual").upper()
         has_story = "Yes" if p.get("story_url") else "No"
         mid = st.get("ig_media_id") or "-"
         print(
-            f"{p['post_id']:<10} {p['scheduled_at_iso']:<26} {p['publish_type'].upper():<10} "
+            f"{p['post_id']:<10} {(sched or 'MANUAL'):<26} {ptype:<10} "
             f"{has_story:<6} {(status + due_flag):<11} {mid}"
         )
     print("-" * 112)
@@ -460,8 +466,8 @@ def main() -> int:
         prev_entry = state.get(pid, {})
         state[pid] = {
             **prev_entry,
-            "slug": post["slug"],
-            "scheduled_at_iso": post["scheduled_at_iso"],
+            "slug": post.get("slug", pid),
+            "scheduled_at_iso": post.get("scheduled_at_iso"),
             "status": "published",
             "published_at": datetime.now(timezone.utc).isoformat(),
             "ig_media_id": media_id,
@@ -477,14 +483,17 @@ def main() -> int:
             pid = p["post_id"]
             if state.get(pid, {}).get("status") in ("published", "paused", "skipped"):
                 continue
-            sched_dt = datetime.fromisoformat(p["scheduled_at_iso"]).astimezone(timezone.utc)
+            sched = p.get("scheduled_at_iso")
+            if not sched or not p.get("publish_type"):
+                continue
+            sched_dt = datetime.fromisoformat(sched).astimezone(timezone.utc)
             if now_utc >= sched_dt:
                 due_posts.append(p)
 
         if not due_posts:
             print(f"✓ No posts due right now ({now_utc.strftime('%Y-%m-%d %H:%M UTC')}). Next pending post:")
             for p in manifest["posts"]:
-                if state.get(p["post_id"], {}).get("status") not in ("published", "paused", "skipped"):
+                if state.get(p["post_id"], {}).get("status") not in ("published", "paused", "skipped") and p.get("scheduled_at_iso"):
                     print(f"  -> {p['post_id']} ({p['date_display']} • {p['time_pst']}): {p['title']}")
                     break
             return 0
@@ -509,8 +518,8 @@ def main() -> int:
                 prev_entry = state.get(pid, {})
                 state[pid] = {
                     **prev_entry,
-                    "slug": post["slug"],
-                    "scheduled_at_iso": post["scheduled_at_iso"],
+                    "slug": post.get("slug", pid),
+                    "scheduled_at_iso": post.get("scheduled_at_iso"),
                     "status": "published",
                     "published_at": datetime.now(timezone.utc).isoformat(),
                     "ig_media_id": media_id,
@@ -522,6 +531,8 @@ def main() -> int:
 
     if args.dry_run:
         for post in manifest["posts"]:
+            if not post.get("scheduled_at_iso") or not post.get("publish_type"):
+                continue
             publish_post(post, ig_user_id, token, api_base=resolve_api_base(token), publish_stories=args.publish_stories, dry_run=True)
         return 0
 
