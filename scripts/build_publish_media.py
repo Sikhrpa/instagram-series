@@ -301,6 +301,17 @@ def build_all() -> None:
                 "story_media_id": None,
             }
 
+    # Preserve any custom / AI Video Reel / seasonal entries (e.g. reel-*, bf-*)
+    generated_ids = {p["post_id"] for p in manifest_posts}
+    if MANIFEST_PATH.exists():
+        prev_manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        for prev_post in prev_manifest.get("posts", []):
+            if prev_post.get("post_id") not in generated_ids:
+                manifest_posts.append(prev_post)
+    for pid, st in existing_state.items():
+        if pid not in new_state:
+            new_state[pid] = st
+
     MANIFEST_PATH.write_text(
         json.dumps({"raw_base_url": RAW_BASE_URL, "posts": manifest_posts}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

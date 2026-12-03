@@ -1,0 +1,210 @@
+name: Generate Monthly SikhRPA Firearm Basics Reels
+
+on:
+  schedule:
+    # Runs 1x per month on the 1st at 9:00 AM PST / 10:00 AM PDT (17:00 UTC)
+    # Generates the next 4 weekly Reels into a Pull Request for human safety review.
+    - cron: "0 17 1 * *"
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Generation mode"
+        required: true
+        default: "single_episode"
+        type: choice
+        options:
+          - batch_next
+          - single_episode
+          - edit_episode
+          - dry_run
+      batch_size:
+        description: "Number of pending Reels to generate when mode=batch_next"
+        required: false
+        default: "4"
+        type: string
+      episode_id:
+        description: "Episode ID (e.g. reel-01) — required for single_episode & edit_episode"
+        required: false
+        default: "reel-01"
+        type: string
+      resolution:
+        description: "Gemini Omni 1.2 Flash output resolution (720p ≈ $0.07/s)"
+        required: true
+        default: "720p"
+        type: choice
+        options:
+          - 720p
+          - 1080p
+          - 360p
+      edit_prompt:
+        description: "Conversational edit instruction (only used when mode=edit_episode)"
+        required: false
+        default: ""
+        type: string
+      force:
+        description: "Regenerate even if episode is already marked generated"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sikhrpa-video-reels
+  cancel-in-progress: false
+
+jobs:
+  generate-reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Install ffmpeg and English/Gurmukhi fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-core fonts-noto-ui-core
+          fc-cache -f
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install "google-genai>=3.2.0" pillow playwright
+          python3 -m playwright install chromium
+
+      - name: Generate SikhRPA Firearm Basics Reels
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          MODE="${{ github.event_name == 'schedule' && 'batch_next' || inputs.mode }}"
+          BATCH_SIZE="${{ github.event_name == 'schedule' && '4' || inputs.batch_size }}"
+          EPISODE_ID="${{ inputs.episode_id }}"
+          RESOLUTION="${{ github.event_name == 'schedule' && '720p' || inputs.resolution }}"
+          EDIT_PROMPT="${{ inputs.edit_prompt }}"
+          FORCE_FLAG=""
+          if [[ "${{ inputs.force }}" == "true" ]]; then
+            FORCE_FLAG="--force"
+          fi
+
+          SUMMARY_FILE="/tmp/reels_summary.md"
+          rm -f "$SUMMARY_FILE"
+
+          case "$MODE" in
+            dry_run)
+              python3 scripts/generate_video_reels.py --batch-next "$BATCH_SIZE" --resolution "$RESOLUTION" --dry-run
+              ;;
+            batch_next)
+              python3 scripts/generate_video_reels.py \
+                --batch-next "$BATCH_SIZE" \
+                --resolution "$RESOLUTION" \
+                --register-manifest \
+                --summary-md "$SUMMARY_FILE" \
+                $FORCE_FLAG
+              ;;
+            single_episode)
+              if [[ -z "$EPISODE_ID" ]]; then
+                echo "Error: episode_id is required for single_episode mode"
+                exit 1
+              fi
+              python3 scripts/generate_video_reels.py \
+                --episode "$EPISODE_ID" \
+                --resolution "$RESOLUTION" \
+                --register-manifest \
+                --summary-md "$SUMMARY_FILE" \
+                $FORCE_FLAG
+              ;;
+            edit_episode)
+              if [[ -z "$EPISODE_ID" || -z "$EDIT_PROMPT" ]]; then
+                echo "Error: both episode_id and edit_prompt are required for edit_episode mode"
+                exit 1
+              fi
+              python3 scripts/generate_video_reels.py \
+                --edit "$EPISODE_ID" \
+                --edit-prompt "$EDIT_PROMPT" \
+                --resolution "$RESOLUTION" \
+                --register-manifest \
+                --summary-md "$SUMMARY_FILE"
+              ;;
+            *)
+              echo "Unknown mode: $MODE"
+              exit 1
+              ;;
+          esac
+
+          if [[ -f "$SUMMARY_FILE" ]]; then
+            echo "has_summary=true" >> "$GITHUB_OUTPUT"
+            cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "has_summary=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload generated Reels as workflow artifacts (easy download/watch)
+        if: steps.gen.outputs.has_summary == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sikhrpa-reels-${{ github.run_id }}
+          path: |
+            media/reels/reel-*.mp4
+            media/jpg/reels/reel-*-cover.jpg
+          retention-days: 30
+
+      - name: Open Pull Request for Human Safety Review
+        if: steps.gen.outputs.has_summary == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet && [[ -z "$(git status --porcelain media/reels media/jpg/reels video_generation_state.json publish_manifest.json publish_state.json)" ]]; then
+            echo "No new Reels changes to open a PR for."
+            exit 0
+          fi
+
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          BRANCH="reels/review-${DATE_TAG}-${GITHUB_RUN_ID}"
+          git checkout -b "$BRANCH"
+
+          git config user.name "sikhrpa-reels-bot[bot]"
+          git config user.email "president@sikhrpa.org"
+          git add media/reels media/jpg/reels video_generation_state.json publish_manifest.json publish_state.json
+          git commit -m "Add generated SikhRPA Firearm Basics Reels for review (${DATE_TAG})"
+          git push -u origin "$BRANCH"
+
+          PR_BODY="/tmp/pr_body.md"
+          {
+            echo "## SikhRPA Firearm Basics Reels — Human Safety Review Required"
+            echo ""
+            echo "These AI-generated Reels (**Gemini Omni 1.2 Flash**) are staged on branch \`${BRANCH}\` and **will NOT publish to Instagram until you review and merge this Pull Request**."
+            echo ""
+            cat /tmp/reels_summary.md
+            echo ""
+            echo "### Pre-Merge Firearm Safety & Quality Checklist"
+            echo "- [ ] **Muzzle & Trigger Discipline:** Zero unsafe muzzle orientation or finger-on-trigger artifacts"
+            echo "- [ ] **Cultural Authenticity:** Dastar, beard, steel kara, and SikhRPA attire look natural and respectful"
+            echo "- [ ] **Spoken Audio:** Clear pronunciation, accurate safety guidance, no glitches"
+            echo "- [ ] **Bilingual Overlay:** English + Gurmukhi text is crisp, legible, and properly spelled"
+            echo "- [ ] **Meta Compliance:** Purely educational safety framing (no sales/pricing/giveaway language)"
+            echo ""
+            echo "> **Need a quick tweak on one clip?** Run **Actions → Generate Monthly SikhRPA Firearm Basics Reels → Run workflow** with \`mode: edit_episode\`, \`episode_id\`, and a short \`edit_prompt\` (reuses the saved \`interaction_id\`)."
+            echo ""
+            echo "> **Tip:** You can also download the MP4 files directly from the **Artifacts** section of [this workflow run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+          } > "$PR_BODY"
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Review SikhRPA Firearm Basics Reels (${DATE_TAG})" \
+            --body-file "$PR_BODY"
