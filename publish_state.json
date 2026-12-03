@@ -46,7 +46,8 @@
     "status": "pending",
     "published_at": null,
     "ig_media_id": null,
-    "story_media_id": null
+    "story_media_id": null,
+    "preview_sent_at": "2026-12-03T18:37:04.094827+00:00"
   },
   "post-04": {
     "slug": "post-04-ca-first-time-buyer-roadmap",
