@@ -43,9 +43,9 @@
   "post-03": {
     "slug": "post-03-ca-fsc-practice-exam-reel",
     "scheduled_at_iso": "2026-12-05T10:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-05T18:52:57.529409+00:00",
+    "ig_media_id": "18172469692473404",
     "story_media_id": null,
     "preview_sent_at": "2026-12-03T18:37:04.094827+00:00"
   },
@@ -629,6 +629,30 @@
   },
   "deal-pelican-m40": {
     "slug": "deal-pelican-m40",
+    "scheduled_at_iso": null,
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "deal-lexivon-torque-driver": {
+    "slug": "deal-lexivon-torque-driver",
+    "scheduled_at_iso": null,
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "deal-sw-bullseye-combo": {
+    "slug": "deal-sw-bullseye-combo",
+    "scheduled_at_iso": null,
+    "status": "paused",
+    "published_at": null,
+    "ig_media_id": null,
+    "story_media_id": null
+  },
+  "deal-cold-steel-war-hawk": {
+    "slug": "deal-cold-steel-war-hawk",
     "scheduled_at_iso": null,
     "status": "paused",
     "published_at": null,
