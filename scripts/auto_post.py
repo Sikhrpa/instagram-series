@@ -374,7 +374,7 @@ def publish_post(
 def find_post(manifest: dict, selector: str) -> dict | None:
     sel = selector.strip().lower()
     for p in manifest["posts"]:
-        if p["post_id"].lower() == sel or p["slug"].lower() == sel:
+        if p["post_id"].lower() == sel or (p.get("slug") or "").lower() == sel:
             return p
     if sel.isdigit():
         target_num = int(sel)

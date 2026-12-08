@@ -59,10 +59,11 @@ def load_state(manifest: dict) -> dict:
     for p in manifest["posts"]:
         pid = p["post_id"]
         if pid not in existing:
+            sched = p.get("scheduled_at_iso")
             existing[pid] = {
-                "slug": p["slug"],
-                "scheduled_at_iso": p["scheduled_at_iso"],
-                "status": "pending",
+                "slug": p.get("slug", pid),
+                "scheduled_at_iso": sched,
+                "status": "pending" if sched else "paused",
                 "published_at": None,
                 "ig_media_id": None,
                 "story_media_id": None,
@@ -77,7 +78,7 @@ def save_state(state: dict) -> None:
 def find_post(manifest: dict, selector: str) -> dict | None:
     sel = selector.strip().lower()
     for p in manifest["posts"]:
-        if p["post_id"].lower() == sel or p["slug"].lower() == sel:
+        if p["post_id"].lower() == sel or (p.get("slug") or "").lower() == sel:
             return p
     if sel.isdigit():
         num = int(sel)
@@ -91,18 +92,28 @@ def build_email_content(post: dict) -> tuple[str, str, str]:
     """Return (subject, plain_text, html_body) for a scheduled post preview."""
     pid = post["post_id"]
     title = post["title"]
-    when = f"{post['date_display']} • {post['time_pst']}"
-    ptype = post["publish_type"].upper()
-    caption = post["caption_full"]
-    bio_url = post.get("link_in_bio") or "https://sikhrpa.org/"
+    date_display = post.get("date_display") or "Manual (Unscheduled)"
+    time_pst = post.get("time_pst") or ""
+    when = f"{date_display} • {time_pst}" if time_pst else date_display
+    sched_iso = post.get("scheduled_at_iso") or "unscheduled"
+    ptype = (post.get("publish_type") or post.get("media_type") or post.get("format") or "manual").upper()
+    fmt = post.get("format") or ptype
+    caption = post.get("caption_full") or post.get("note") or ""
+    bio_url = post.get("link_in_bio") or post.get("link_sticker_url") or "https://sikhrpa.org/"
 
-    subject = f"[SikhRPA IG Preview • 2 Days Ahead] {pid.upper()}: {title} ({post['date_display']})"
+    subject = f"[SikhRPA IG Preview • 2 Days Ahead] {pid.upper()}: {title} ({date_display})"
 
     edit_manifest_url = f"{REPO_WEB_BASE}/edit/main/publish_manifest.json"
     pause_state_url = f"{REPO_WEB_BASE}/edit/main/publish_state.json"
     actions_url = f"{REPO_WEB_BASE}/actions/workflows/auto-post-instagram.yml"
 
     media_urls = list(post.get("media_urls") or [])
+    if not media_urls and post.get("slides"):
+        media_urls = [
+            s if s.startswith(("http://", "https://"))
+            else f"https://raw.githubusercontent.com/Sikhrpa/instagram-series/main/{s.lstrip('/')}"
+            for s in post["slides"]
+        ]
     cover_url = post.get("cover_url")
     story_url = post.get("story_url")
 
@@ -118,8 +129,8 @@ def build_email_content(post: dict) -> tuple[str, str, str]:
         f"==========================================================\n"
         f"Post ID:   {pid}\n"
         f"Title:     {title}\n"
-        f"Scheduled: {when} ({post['scheduled_at_iso']})\n"
-        f"Format:    {post['format']} [{ptype}]\n"
+        f"Scheduled: {when} ({sched_iso})\n"
+        f"Format:    {fmt} [{ptype}]\n"
         f"Link URL:  {bio_url}\n\n"
         f"MEDIA FILES:\n{media_lines}\n\n"
         f"CAPTION + HASHTAGS ({len(caption)} / 2200 chars):\n"
@@ -183,7 +194,7 @@ def build_email_content(post: dict) -> tuple[str, str, str]:
           {esc(pid.upper())} — {esc(title)}
         </h1>
         <div style="font-size:14px;color:#cbd5e1;">
-          <strong style="color:#fbbf24;">Scheduled:</strong> {esc(when)} &nbsp;•&nbsp; <strong>Format:</strong> {esc(post['format'])}
+          <strong style="color:#fbbf24;">Scheduled:</strong> {esc(when)} &nbsp;•&nbsp; <strong>Format:</strong> {esc(fmt)}
         </div>
       </div>
 
@@ -327,7 +338,10 @@ def main() -> int:
                 continue
             if st.get("preview_sent_at") and not args.force:
                 continue
-            sched_dt = datetime.fromisoformat(p["scheduled_at_iso"]).astimezone(timezone.utc)
+            sched = p.get("scheduled_at_iso")
+            if not sched or not p.get("publish_type"):
+                continue
+            sched_dt = datetime.fromisoformat(sched).astimezone(timezone.utc)
             if now_utc < sched_dt <= horizon:
                 targets.append(p)
 
@@ -338,7 +352,7 @@ def main() -> int:
         for post in targets:
             pid = post["post_id"]
             subject, plain, html_body = build_email_content(post)
-            print(f"▶ Sending 2-day preview for {pid} ({post['date_display']} {post['time_pst']}) -> {to_email}")
+            print(f"▶ Sending 2-day preview for {pid} ({post.get('date_display', 'Manual')} {post.get('time_pst', '')}) -> {to_email}")
             if args.dry_run:
                 print(f"  [DRY RUN] Would send: {subject}")
                 continue
