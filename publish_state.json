@@ -52,9 +52,9 @@
   "post-04": {
     "slug": "post-04-ca-first-time-buyer-roadmap",
     "scheduled_at_iso": "2026-12-08T12:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-09T04:15:25.022475+00:00",
+    "ig_media_id": "17902686309610801",
     "story_media_id": null
   },
   "post-05": {
