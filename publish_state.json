@@ -63,7 +63,8 @@
     "status": "pending",
     "published_at": null,
     "ig_media_id": null,
-    "story_media_id": null
+    "story_media_id": null,
+    "preview_sent_at": "2026-12-09T02:15:59.074343+00:00"
   },
   "post-06": {
     "slug": "post-06-daily-legal-regulatory-watch",
