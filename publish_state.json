@@ -72,7 +72,8 @@
     "status": "pending",
     "published_at": null,
     "ig_media_id": null,
-    "story_media_id": null
+    "story_media_id": null,
+    "preview_sent_at": "2026-12-10T06:32:52.262662+00:00"
   },
   "post-07": {
     "slug": "post-07-pistol-shot-diagnostic-reel",
