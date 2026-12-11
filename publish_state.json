@@ -60,9 +60,9 @@
   "post-05": {
     "slug": "post-05-holiday-safe-storage-pc25100",
     "scheduled_at_iso": "2026-12-10T18:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-11T16:53:52.799006+00:00",
+    "ig_media_id": "18117901508131874",
     "story_media_id": null,
     "preview_sent_at": "2026-12-09T02:15:59.074343+00:00"
   },
