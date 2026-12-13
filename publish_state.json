@@ -69,10 +69,10 @@
   "post-06": {
     "slug": "post-06-daily-legal-regulatory-watch",
     "scheduled_at_iso": "2026-12-12T10:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
-    "story_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-13T00:53:17.598589+00:00",
+    "ig_media_id": "18125312945054398",
+    "story_media_id": "18132252389313832",
     "preview_sent_at": "2026-12-10T06:32:52.262662+00:00"
   },
   "post-07": {
