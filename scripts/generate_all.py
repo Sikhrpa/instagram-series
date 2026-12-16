@@ -12,6 +12,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import csv
 import html as html_lib
 import json
@@ -875,9 +876,34 @@ def write_gallery_html(posts: list[dict]) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="SikhRPA Instagram Series PNG Generator")
+    parser.add_argument(
+        "--only",
+        type=str,
+        default="",
+        help="Render only a single matching post (e.g. post-08, 8, or post slug) without rewriting schedule.csv/index.html",
+    )
+    args = parser.parse_args()
+
     posts = get_posts_1_to_6() + get_posts_7_to_12()
+    if args.only:
+        sel = args.only.strip().lower()
+        posts = [
+            p
+            for p in posts
+            if sel in (
+                f"post-{p['number']:02d}",
+                f"{p['number']:02d}",
+                str(p["number"]),
+                p["slug"].lower(),
+            )
+        ]
+        if not posts:
+            print(f"✗ No post matched --only '{args.only}'.")
+            return 1
+
     total_slides = sum(len(p["slides"]) for p in posts)
-    print(f"Loaded {len(posts)} posts ({total_slides} total graphics).")
+    print(f"Loaded {len(posts)} post(s) ({total_slides} total graphics).")
 
     # 1. Policy Guardrail Check
     policy_issues = audit_policy_guardrails(posts)
@@ -958,11 +984,14 @@ def main() -> int:
 
         browser.close()
 
-    # 3. Generate schedule.csv and index.html
-    write_schedule_csv(posts)
-    print("✓ Generated schedule.csv")
-    write_gallery_html(posts)
-    print("✓ Generated index.html")
+    # 3. Generate schedule.csv and index.html (only on full series render)
+    if not args.only:
+        write_schedule_csv(posts)
+        print("✓ Generated schedule.csv")
+        write_gallery_html(posts)
+        print("✓ Generated index.html")
+    else:
+        print("✓ Skipped schedule.csv and index.html (--only mode)")
 
     if overflow_warnings:
         print(f"\n⚠ {len(overflow_warnings)} OVERFLOW WARNING(S):")

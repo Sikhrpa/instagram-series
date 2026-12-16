@@ -895,6 +895,180 @@ html, body {
   border-color: #0f172a;
   color: #fef3c7;
 }
+
+/* ==========================================================================
+   POST-08 SCOPED HIGH-READABILITY TRAUMA-LIGHT THEME
+   ========================================================================== */
+.canvas.theme-light.frame-post08 {
+  padding: 32px 44px 28px 44px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.canvas.theme-light.frame-post08::before {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+}
+
+.canvas.theme-light.frame-post08 .top-accent-bar {
+  height: 10px;
+  background: linear-gradient(90deg, #dc2626 0%, #d97706 55%, #1e3a8a 100%);
+}
+
+.canvas.theme-light.frame-post08 .slide-header {
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid rgba(15, 23, 42, 0.12);
+}
+
+.canvas.theme-light.frame-post08 .brand-name {
+  color: #0f172a;
+}
+
+.canvas.theme-light.frame-post08 .pill-red {
+  font-size: 16px;
+  font-weight: 800;
+  padding: 8px 18px;
+  background: #fee2e2;
+  border: 1.5px solid #ef4444;
+  color: #991b1b;
+}
+
+.canvas.theme-light.frame-post08 .slide-counter {
+  font-size: 16px;
+  font-weight: 800;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+}
+
+.canvas.theme-light.frame-post08 .slide-counter span {
+  color: #991b1b;
+}
+
+.canvas.theme-light.frame-post08 .slide-body {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.canvas.theme-light.frame-post08 .slide-footer {
+  padding-top: 14px;
+  border-top: 1.5px solid rgba(15, 23, 42, 0.12);
+  font-size: 18px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.canvas.theme-light.frame-post08 .footer-url {
+  color: #1e3a8a;
+  font-weight: 800;
+}
+
+.canvas.theme-light.frame-post08 .footer-swipe {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fef3c7;
+  font-size: 16px;
+  padding: 8px 18px;
+}
+
+.frame-post08 .p8-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+
+.frame-post08 .p8-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: #dc2626;
+  flex-shrink: 0;
+}
+
+.frame-post08 .p8-h1 {
+  font-family: 'Inter Display', 'Inter', sans-serif;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.frame-post08 .p8-h2 {
+  font-family: 'Inter Display', 'Inter', sans-serif;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.09;
+  letter-spacing: -0.022em;
+  color: #0f172a;
+}
+
+.frame-post08 .accent-gold { color: #b45309; }
+.frame-post08 .accent-red { color: #b91c1c; }
+
+.frame-post08 .p8-photo-frame {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
+  background: #ffffff;
+}
+
+.frame-post08 .p8-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.frame-post08 .p8-card-red {
+  border-color: #fca5a5;
+  border-left: 7px solid #dc2626;
+  background: #fffafa;
+}
+
+.frame-post08 .p8-card-gold {
+  border-color: #fcd34d;
+  border-left: 7px solid #d97706;
+  background: #fffdf5;
+}
+
+.frame-post08 .p8-card-blue {
+  border-color: #93c5fd;
+  border-left: 7px solid #1d4ed8;
+  background: #f8fbff;
+}
+
+.frame-post08 .p8-card-emerald {
+  border-color: #6ee7b7;
+  border-left: 7px solid #059669;
+  background: #f6fef9;
+}
+
+.frame-post08 .p8-pa {
+  font-family: 'Noto Sans Gurmukhi', sans-serif;
+  font-weight: 700;
+  color: #78350f;
+  line-height: 1.45;
+}
+
+.frame-post08 .p8-disclaimer {
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 17px;
+  line-height: 1.38;
+  color: #334155;
+}
 """
 
 

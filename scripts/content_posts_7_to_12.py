@@ -6,6 +6,8 @@ technical SVG diagrams, and Meta firearm-education policy guardrails.
 
 from __future__ import annotations
 
+import base64
+
 from diagrams import (
     svg_centroid_triangulation,
     svg_click_scaling_cone,
@@ -13,10 +15,17 @@ from diagrams import (
     svg_height_over_bore,
     svg_moa_vs_mil,
     svg_shot_clock_dial,
-    svg_tourniquet_diagram,
     svg_trigger_finger_zones,
 )
-from styles import get_logo_data_uri
+from styles import ROOT_DIR, get_logo_data_uri
+
+
+def _load_asset_data_uri(rel_path: str) -> str:
+    asset_path = ROOT_DIR / rel_path
+    b64 = base64.b64encode(asset_path.read_bytes()).decode("ascii")
+    ext = asset_path.suffix.lower().lstrip(".")
+    mime = "jpeg" if ext in ("jpg", "jpeg") else ext
+    return f"data:image/{mime};base64,{b64}"
 
 
 def get_posts_7_to_12() -> list[dict]:
@@ -229,9 +238,329 @@ def get_posts_7_to_12() -> list[dict]:
         ],
     }
 
-    # =========================================================================
-    # POST 08 — Thu, Dec 17, 2026 • 5:30 PM PST • 6-Slide Carousel (4:5)
-    # =========================================================================
+    p8_hero_ifak = _load_asset_data_uri("assets/post-08/slide-01-hero-ifak.jpg")
+    p8_response_hero = _load_asset_data_uri("assets/post-08/slide-02-response-hero.jpg")
+    p8_tourniquet_demo = _load_asset_data_uri("assets/post-08/slide-03-tourniquet-demo.jpg")
+    p8_packing = _load_asset_data_uri("assets/post-08/slide-04a-packing.jpg")
+    p8_chest_seal = _load_asset_data_uri("assets/post-08/slide-04b-chest-seal.jpg")
+    p8_hypothermia = _load_asset_data_uri("assets/post-08/slide-04c-hypothermia.jpg")
+    p8_ifak_flatlay = _load_asset_data_uri("assets/post-08/slide-05-ifak-flatlay.jpg")
+    p8_remote_911 = _load_asset_data_uri("assets/post-08/slide-06-remote-911.jpg")
+
+    post_08_slides = [
+        {
+            "filename": "slide-01-cover.png",
+            "width": 1080,
+            "height": 1350,
+            "theme": "light",
+            "frame_variant": "frame-post08",
+            "pill_text": "Life-Saving First Aid",
+            "pill_class": "pill-red",
+            "slide_label": "01 / 06",
+            "footer_url": "sikhrpa.org/trauma-safety.html",
+            "footer_right": "SWIPE →",
+            "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="p8-eyebrow">Bilingual Range Trauma Awareness</div>
+                  <h1 class="p8-h1" style="font-size:54px;">Range Trauma &amp; <span class="accent-red">Stop the Bleed</span></h1>
+                </div>
+                <div class="pa-banner" style="padding:13px 20px;">
+                  <div class="p8-pa" style="font-size:25px;">ਰੇਂਜ ਟਰਾਮਾ, ਟੂਰਨੀਕੇਟ ਨਿਯਮ, IFAK ਚੈੱਕਲਿਸਟ ਅਤੇ ੯੧੧ ਐਮਰਜੈਂਸੀ ਗਾਈਡ</div>
+                </div>
+                <div class="p8-photo-frame">
+                  <img src="{p8_hero_ifak}" alt="Opened range Individual First Aid Kit with tourniquet, gauze, chest seals, shears, Mylar blanket, and gloves" style="width:100%;height:490px;object-fit:cover;object-position:center 42%;display:block;" />
+                </div>
+                <p style="font-size:23px;line-height:1.36;font-weight:500;color:#1e293b;">
+                  Control massive bleeding, audit your <strong style="color:#0f172a;">Individual First Aid Kit (IFAK)</strong>, and dispatch 911 accurately to remote outdoor ranges.
+                </p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+                  <div class="p8-card" style="padding:14px 14px;text-align:center;border-top:5px solid #dc2626;background:#fffafa;">
+                    <div style="font-size:38px;font-weight:900;color:#b91c1c;line-height:1.08;">911 First</div>
+                    <div style="margin-top:5px;font-size:16.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:0.04em;">Cease Fire &amp; Call</div>
+                  </div>
+                  <div class="p8-card" style="padding:14px 14px;text-align:center;border-top:5px solid #d97706;background:#fffdf5;">
+                    <div style="font-size:38px;font-weight:900;color:#b45309;line-height:1.08;">4 Rules</div>
+                    <div style="margin-top:5px;font-size:16.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:0.04em;">EN + ਪੰਜਾਬੀ TQ</div>
+                  </div>
+                  <div class="p8-card" style="padding:14px 14px;text-align:center;border-top:5px solid #1d4ed8;background:#f8fbff;">
+                    <div style="font-size:38px;font-weight:900;color:#1e3a8a;line-height:1.08;">6 Items</div>
+                    <div style="margin-top:5px;font-size:16.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:0.04em;">Range IFAK Audit</div>
+                  </div>
+                </div>
+                <div class="p8-disclaimer">
+                  <strong>Educational Awareness Only:</strong> Not medical advice. Always dial 911 in an emergency &amp; complete hands-on ACS Stop the Bleed® or Red Cross training.
+                </div>
+                """,
+        },
+        {
+            "filename": "slide-02-three-steps.png",
+            "width": 1080,
+            "height": 1350,
+            "theme": "light",
+            "frame_variant": "frame-post08",
+            "pill_text": "Immediate Response",
+            "pill_class": "pill-red",
+            "slide_label": "02 / 06",
+            "footer_url": "sikhrpa.org/trauma-safety.html",
+            "footer_right": "SWIPE →",
+            "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="p8-eyebrow">First 60 Seconds • Stop the Bleed ABCs</div>
+                  <h2 class="p8-h2" style="font-size:46px;">3 Immediate Steps in a <span class="accent-red">Trauma Emergency</span></h2>
+                </div>
+                <div class="p8-photo-frame">
+                  <img src="{p8_response_hero}" alt="Emergency call smartphone, trauma shears, windlass tourniquet, and sterile gauze roll" style="width:100%;height:285px;object-fit:cover;object-position:center 52%;display:block;" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                  <div class="p8-card p8-card-red" style="padding:22px 24px;display:flex;align-items:center;gap:20px;">
+                    <div style="width:58px;height:58px;border-radius:16px;background:#dc2626;color:#ffffff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div style="font-size:28px;font-weight:900;color:#0f172a;line-height:1.15;">Ensure Safety &amp; Call 911</div>
+                      <div class="p8-pa" style="font-size:22px;">ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਰੇਂਜ ਖਾਲੀ ਕਰੋ ਅਤੇ ੯੧੧ ਮਿਲਾਓ</div>
+                      <p style="font-size:21.5px;line-height:1.38;color:#1e293b;">Shout <strong>"CEASE FIRE!"</strong> Unload and secure all firearms first. Assign one person to call 911 immediately.</p>
+                    </div>
+                  </div>
+                  <div class="p8-card p8-card-gold" style="padding:22px 24px;display:flex;align-items:center;gap:20px;">
+                    <div style="width:58px;height:58px;border-radius:16px;background:#d97706;color:#ffffff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div style="font-size:28px;font-weight:900;color:#0f172a;line-height:1.15;">Find the Source of Bleeding</div>
+                      <div class="p8-pa" style="font-size:22px;">ਖੂਨ ਵਹਿਣ ਵਾਲੀ ਥਾਂ ਦੀ ਜਾਂਚ ਕਰੋ</div>
+                      <p style="font-size:21.5px;line-height:1.38;color:#1e293b;">Cut clothing with trauma shears. Look for bright arterial spurting, pooling blood, or rapidly soaked fabric.</p>
+                    </div>
+                  </div>
+                  <div class="p8-card p8-card-blue" style="padding:22px 24px;display:flex;align-items:center;gap:20px;">
+                    <div style="width:58px;height:58px;border-radius:16px;background:#1d4ed8;color:#ffffff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div style="font-size:28px;font-weight:900;color:#0f172a;line-height:1.15;">Compress: Tourniquet or Pack</div>
+                      <div class="p8-pa" style="font-size:22px;">ਦਬਾਓ: ਟੂਰਨੀਕੇਟ ਜਾਂ ਗੌਜ਼ ਨਾਲ ਪੈਕਿੰਗ</div>
+                      <p style="font-size:21.5px;line-height:1.38;color:#1e293b;"><strong>Arms &amp; legs:</strong> CoTCCC tourniquet 2–3" above wound. <strong>Neck, groin, armpit:</strong> pack gauze + lean full bodyweight pressure.</p>
+                    </div>
+                  </div>
+                </div>
+                """,
+        },
+        {
+            "filename": "slide-03-tourniquet-rules.png",
+            "width": 1080,
+            "height": 1350,
+            "theme": "light",
+            "frame_variant": "frame-post08",
+            "pill_text": "CoTCCC Approved",
+            "pill_class": "pill-red",
+            "slide_label": "03 / 06",
+            "footer_url": "sikhrpa.org/trauma-safety.html",
+            "footer_right": "SWIPE →",
+            "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="p8-eyebrow">Extremity Bleeding • ਟੂਰਨੀਕੇਟ ਲਗਾਉਣ ਦੇ ੪ ਲਾਜ਼ਮੀ ਨਿਯਮ</div>
+                  <h2 class="p8-h2">4 Mandatory <span class="accent-red">Tourniquet Rules</span></h2>
+                </div>
+                <div style="background:#ffffff;border:2px solid #cbd5e1;border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(15,23,42,0.08);display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:54px;">
+                    <span style="background:#eff6ff;border:2px solid #3b82f6;color:#1e3a8a;font-size:14px;font-weight:900;padding:5px 12px;border-radius:999px;">← CLOSER TO TORSO • NO JOINT</span>
+                    <span style="background:#fef3c7;border:2px solid #d97706;color:#78350f;font-size:14px;font-weight:900;padding:5px 14px;border-radius:999px;">TWIST WINDLASS UNTIL BLEEDING STOPS</span>
+                    <span style="background:#fee2e2;border:2px solid #ef4444;color:#991b1b;font-size:14px;font-weight:900;padding:5px 14px;border-radius:999px;">WOUND SITE</span>
+                  </div>
+                  <img src="{p8_tourniquet_demo}" alt="Medical training arm showing bare elbow on left, windlass tourniquet in center, and wound marker 2 to 3 inches below on right" style="width:100%;height:305px;object-fit:cover;object-position:center 49%;display:block;" />
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:34px;">
+                    <span style="background:#f1f5f9;border:1.5px solid #94a3b8;color:#1e293b;font-size:14px;font-weight:900;padding:5px 12px;border-radius:999px;">ELBOW / KNEE LEFT BARE</span>
+                    <span style="background:#fee2e2;border:2px solid #dc2626;color:#991b1b;font-size:14px;font-weight:900;padding:5px 14px;border-radius:999px;">WRITE TIME (T: 14:15) • NEVER LOOSEN</span>
+                    <span style="background:#fef3c7;border:2px solid #d97706;color:#78350f;font-size:14px;font-weight:900;padding:5px 12px;border-radius:999px;">2–3" ABOVE WOUND</span>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                  <div class="p8-card p8-card-gold" style="padding:16px 18px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:17.5px;font-weight:900;color:#b45309;letter-spacing:0.02em;">1. PLACEMENT (HIGH &amp; TIGHT)</div>
+                    <p style="font-size:20px;line-height:1.32;color:#0f172a;">2–3" above wound (or highest on limb). <strong>Never over knee or elbow.</strong></p>
+                    <div class="p8-pa" style="font-size:19px;">ਜ਼ਖ਼ਮ ਤੋਂ ੨-੩ ਇੰਚ ਉੱਪਰ ਲਗਾਓ। ਜੋੜ ਉੱਤੇ ਨਾ ਲਗਾਓ।</div>
+                  </div>
+                  <div class="p8-card p8-card-blue" style="padding:16px 18px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:17.5px;font-weight:900;color:#1e3a8a;letter-spacing:0.02em;">2. PULL STRAP MAX TIGHT</div>
+                    <p style="font-size:20px;line-height:1.32;color:#0f172a;">Pull Velcro fully tight <strong>before</strong> twisting windlass — slack straps fail.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਰੌਡ ਘੁਮਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਬੈਲਟ ਪੂਰੀ ਤਾਕਤ ਨਾਲ ਕੱਸੋ।</div>
+                  </div>
+                  <div class="p8-card p8-card-gold" style="padding:16px 18px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:17.5px;font-weight:900;color:#b45309;letter-spacing:0.02em;">3. TWIST UNTIL BLEEDING STOPS</div>
+                    <p style="font-size:20px;line-height:1.32;color:#0f172a;">Twist windlass until bright spurting stops, then lock in clip.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਖੂਨ ਬੰਦ ਹੋਣ ਤੱਕ ਰੌਡ ਘੁਮਾਓ ਅਤੇ ਲਾਕ ਕਰੋ।</div>
+                  </div>
+                  <div class="p8-card p8-card-red" style="padding:16px 18px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:17.5px;font-weight:900;color:#b91c1c;letter-spacing:0.02em;">4. WRITE TIME &amp; NEVER LOOSEN</div>
+                    <p style="font-size:20px;line-height:1.32;color:#0f172a;">Mark time (e.g. T: 14:15). Only hospital doctors remove it.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਸਮਾਂ ਲਿਖੋ। ਕਦੇ ਵੀ ਖੁਦ ਢਿੱਲਾ ਨਾ ਕਰੋ।</div>
+                  </div>
+                </div>
+                <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:14px;padding:13px 18px;font-size:18px;line-height:1.36;color:#991b1b;">
+                  <strong>Warning:</strong> Avoid counterfeit tourniquets — they snap under load. Carry authentic CoTCCC brands only (CAT Gen 7, SOFTT-W, SAM XT).
+                </div>
+                """,
+        },
+        {
+            "filename": "slide-04-junctional-chest-hypothermia.png",
+            "width": 1080,
+            "height": 1350,
+            "theme": "light",
+            "frame_variant": "frame-post08",
+            "pill_text": "Beyond Extremities",
+            "pill_class": "pill-red",
+            "slide_label": "04 / 06",
+            "footer_url": "sikhrpa.org/trauma-safety.html",
+            "footer_right": "SWIPE →",
+            "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="p8-eyebrow">Complete Trauma Awareness</div>
+                  <h2 class="p8-h2">Wound Packing, <span class="accent-red">Chest Seals &amp; Warmth</span></h2>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                  <div class="p8-card p8-card-gold" style="padding:22px 24px;display:flex;align-items:center;gap:22px;">
+                    <img src="{p8_packing}" alt="Gloved hands demonstrating gauze packing technique on a training block" style="width:240px;height:240px;border-radius:16px;object-fit:cover;flex-shrink:0;border:1.5px solid #cbd5e1;" />
+                    <div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <div style="font-size:27px;font-weight:900;color:#0f172a;line-height:1.15;">1. Junctional Wound Packing</div>
+                        <span style="background:#fee2e2;border:1.5px solid #ef4444;color:#991b1b;font-size:13px;font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap;">NEVER PACK CHEST/ABDOMEN</span>
+                      </div>
+                      <p style="font-size:22px;line-height:1.38;color:#1e293b;">Groin, armpit, or neck: pack hemostatic (QuikClot) or sterile gauze deeply &amp; lean continuous bodyweight pressure (<strong>3+ min</strong> hemostatic / <strong>10 min</strong> plain).</p>
+                      <div class="p8-pa" style="font-size:21px;">ਗੌਜ਼ ਨੂੰ ਜ਼ਖ਼ਮ ਦੇ ਅੰਦਰ ਤੱਕ ਭਰੋ ਅਤੇ ਸਰੀਰ ਦਾ ਪੂਰਾ ਭਾਰ ਪਾ ਕੇ ਦਬਾ ਕੇ ਰੱਖੋ।</div>
+                    </div>
+                  </div>
+                  <div class="p8-card p8-card-blue" style="padding:22px 24px;display:flex;align-items:center;gap:22px;">
+                    <img src="{p8_chest_seal}" alt="Twin pack of sterile vented chest seals for entry and exit wounds" style="width:240px;height:240px;border-radius:16px;object-fit:cover;flex-shrink:0;border:1.5px solid #cbd5e1;" />
+                    <div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1;">
+                      <div style="font-size:27px;font-weight:900;color:#0f172a;line-height:1.15;">2. Vented Chest Seals (Entry &amp; Exit)</div>
+                      <p style="font-size:22px;line-height:1.38;color:#1e293b;">Wipe blood/sweat &amp; apply a <strong>vented chest seal</strong> (HyFin / Halo) on exhale. <strong>Always roll &amp; check the back</strong> for an exit wound and seal both!</p>
+                      <div class="p8-pa" style="font-size:21px;">ਮਰੀਜ਼ ਦੀ ਪਿੱਠ ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ! ਜੇ ਗੋਲੀ ਪਾਰ ਹੋਈ ਹੈ, ਤਾਂ ਪਿੱਛੇ ਵੀ ਦੂਜੀ ਚੈਸਟ ਸੀਲ ਲਗਾਓ।</div>
+                    </div>
+                  </div>
+                  <div class="p8-card p8-card-red" style="padding:22px 24px;display:flex;align-items:center;gap:22px;">
+                    <img src="{p8_hypothermia}" alt="Reflective silver emergency Mylar thermal space blanket" style="width:240px;height:240px;border-radius:16px;object-fit:cover;flex-shrink:0;border:1.5px solid #cbd5e1;" />
+                    <div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1;">
+                      <div style="font-size:27px;font-weight:900;color:#0f172a;line-height:1.15;">3. Prevent Hypothermia (Lethal Triad)</div>
+                      <p style="font-size:22px;line-height:1.38;color:#1e293b;">Even a <strong>2°F</strong> body-temp drop stops blood clotting. Insulate off cold ground &amp; wrap in a <strong>Mylar space blanket</strong> — even in 90°F summer heat.</p>
+                      <div class="p8-pa" style="font-size:21px;">ਮਰੀਜ਼ ਨੂੰ ਠੰਢੀ ਜ਼ਮੀਨ ਤੋਂ ਬਚਾਓ ਅਤੇ ਐਮਰਜੈਂਸੀ ਫੋਇਲ ਸ਼ੀਟ ਨਾਲ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲਪੇਟੋ।</div>
+                    </div>
+                  </div>
+                </div>
+                """,
+        },
+        {
+            "filename": "slide-05-ifak-audit.png",
+            "width": 1080,
+            "height": 1350,
+            "theme": "light",
+            "frame_variant": "frame-post08",
+            "pill_text": "Range Bag Readiness",
+            "pill_class": "pill-red",
+            "slide_label": "05 / 06",
+            "footer_url": "sikhrpa.org/trauma-safety.html",
+            "footer_right": "SWIPE →",
+            "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="p8-eyebrow">Equipment Audit • ਰੇਂਜ ਬੈਗ ਟਰਾਮਾ ਕਿੱਟ ਚੈੱਕਲਿਸਟ</div>
+                  <h2 class="p8-h2">6-Item Range Bag <span class="accent-red">IFAK Checklist</span></h2>
+                  <p style="font-size:21.5px;font-weight:600;color:#1e293b;line-height:1.34;">Mount on the <strong style="color:#b91c1c;">OUTSIDE</strong> of your range bag — staged for 1-handed access:</p>
+                </div>
+                <div class="p8-photo-frame">
+                  <img src="{p8_ifak_flatlay}" alt="6 essential range bag IFAK items arranged in a clean 3 by 2 grid" style="width:100%;height:auto;display:block;" />
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="p8-card p8-card-red" style="padding:13px 16px;display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#dc2626;color:#fff;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
+                      <span style="font-size:18.5px;font-weight:900;color:#991b1b;">CoTCCC Tourniquet</span>
+                    </div>
+                    <p style="font-size:19.5px;line-height:1.28;color:#0f172a;">Authentic CAT Gen 7 or SOFTT-W, <strong>unwrapped &amp; pre-staged</strong>.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਅਸਲੀ ਟੂਰਨੀਕੇਟ (ਪਲਾਸਟਿਕ ਤੋਂ ਬਾਹਰ)</div>
+                  </div>
+                  <div class="p8-card p8-card-gold" style="padding:13px 16px;display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#d97706;color:#fff;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
+                      <span style="font-size:18.5px;font-weight:900;color:#92400e;">Hemostatic Z-Fold Gauze</span>
+                    </div>
+                    <p style="font-size:19.5px;line-height:1.28;color:#0f172a;">QuikClot / Combat Gauze for deep junctional packing.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਖੂਨ ਜਮਾਉਣ ਵਾਲੀ ਗੌਜ਼</div>
+                  </div>
+                  <div class="p8-card p8-card-blue" style="padding:13px 16px;display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#1d4ed8;color:#fff;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
+                      <span style="font-size:18.5px;font-weight:900;color:#1e3a8a;">Vented Chest Seal Twin Pack</span>
+                    </div>
+                    <p style="font-size:19.5px;line-height:1.28;color:#0f172a;">HyFin or Halo (2 seals for entry &amp; exit wounds).</p>
+                    <div class="p8-pa" style="font-size:19px;">ਚੈਸਟ ਸੀਲ ਜੋੜਾ (ਅੱਗੇ ਤੇ ਪਿੱਛੇ ਲਈ)</div>
+                  </div>
+                  <div class="p8-card p8-card-emerald" style="padding:13px 16px;display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#059669;color:#fff;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">4</span>
+                      <span style="font-size:18.5px;font-weight:900;color:#065f46;">Pressure Dressing</span>
+                    </div>
+                    <p style="font-size:19.5px;line-height:1.28;color:#0f172a;">4" or 6" Israeli / Emergency Bandage for direct pressure.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਪ੍ਰੈਸ਼ਰ ਪੱਟੀ (ਇਜ਼ਰਾਈਲੀ ਬੈਂਡੇਜ)</div>
+                  </div>
+                  <div class="p8-card p8-card-gold" style="padding:13px 16px;display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#d97706;color:#fff;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">5</span>
+                      <span style="font-size:18.5px;font-weight:900;color:#92400e;">7.25" Trauma Shears</span>
+                    </div>
+                    <p style="font-size:19.5px;line-height:1.28;color:#0f172a;">Heavy-duty shears to cut denim, leather &amp; jackets fast.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਮੋਟੇ ਕੱਪੜੇ ਕੱਟਣ ਵਾਲੀ ਕੈਂਚੀ</div>
+                  </div>
+                  <div class="p8-card p8-card-blue" style="padding:13px 16px;display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#1d4ed8;color:#fff;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">6</span>
+                      <span style="font-size:18.5px;font-weight:900;color:#1e3a8a;">Mylar Blanket + Gloves</span>
+                    </div>
+                    <p style="font-size:19.5px;line-height:1.28;color:#0f172a;">Retains 90% body heat + 2 pairs heavy nitrile gloves.</p>
+                    <div class="p8-pa" style="font-size:19px;">ਐਮਰਜੈਂਸੀ ਸ਼ੀਟ ਅਤੇ ਦਸਤਾਨੇ</div>
+                  </div>
+                </div>
+                """,
+        },
+        {
+            "filename": "slide-06-911-dispatch-script.png",
+            "width": 1080,
+            "height": 1350,
+            "theme": "light",
+            "frame_variant": "frame-post08",
+            "pill_text": "Remote Range 911 Script",
+            "pill_class": "pill-red",
+            "slide_label": "06 / 06",
+            "footer_url": "sikhrpa.org/trauma-safety.html",
+            "footer_right": "SAVE & SHARE",
+            "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="p8-eyebrow">Outdoor &amp; BLM Ranges • ਦੂਰ-ਦੁਰਾਡੇ ਰੇਂਜਾਂ 'ਤੇ ੯੧੧ ਕਾਲ</div>
+                  <h2 class="p8-h2">Emergency <span class="accent-red">911 Range Dispatch Script</span></h2>
+                </div>
+                <div class="p8-photo-frame">
+                  <img src="{p8_remote_911}" alt="Emergency laminated pocket card, pen, and phone on wooden bench in front of an open rural range entrance gate" style="width:100%;height:285px;object-fit:cover;object-position:center 46%;display:block;" />
+                </div>
+                <p style="font-size:21.5px;font-weight:600;color:#1e293b;line-height:1.35;">
+                  Many California outdoor &amp; BLM ranges have no street address. Write your GPS coordinates BEFORE shooting:
+                </p>
+                <div class="p8-card p8-card-red" style="border:3px solid #dc2626;border-left:8px solid #dc2626;padding:22px 26px;">
+                  <div style="font-size:17px;font-weight:900;letter-spacing:0.09em;color:#b91c1c;margin-bottom:8px;">VERBATIM 911 DISPATCH SCRIPT</div>
+                  <p style="font-size:24.5px;line-height:1.45;font-weight:700;color:#0f172a;">
+                    "This is an emergency. We have a firearm trauma injury at <span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:6px;border:1px solid #f59e0b;font-weight:900;">[Range Name]</span>.
+                    Our exact GPS coordinates are <span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:6px;border:1px solid #f59e0b;font-weight:900;">[Latitude, Longitude]</span>.
+                    Gate access code is <span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:6px;border:1px solid #f59e0b;font-weight:900;">[Gate Code]</span>.
+                    Patient has <span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:6px;border:1px solid #f59e0b;font-weight:900;">[Condition / TQ Applied]</span>.
+                    Firearm is unloaded and secured. We need an ambulance and medevac on standby."
+                  </p>
+                </div>
+                <div style="background:#fffbeb;border:2px solid #f59e0b;border-radius:16px;padding:14px 20px;font-size:21px;font-weight:800;line-height:1.36;color:#78350f;">
+                  Pro-Tip: Send one person immediately to the main highway entrance gate to flag down and guide paramedics directly to your firing lane.
+                </div>
+                <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);border:2.5px solid #f59e0b;border-radius:18px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 10px 24px rgba(15,23,42,0.18);">
+                  <div>
+                    <div style="font-size:22px;font-weight:900;color:#ffffff;">Interactive IFAK Auditor + GPS Script Tool</div>
+                    <div class="p8-pa" style="font-size:20px;color:#fde68a;margin-top:2px;">ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ!</div>
+                  </div>
+                  <div style="background:#f59e0b;color:#0f172a;font-size:19px;font-weight:900;padding:12px 20px;border-radius:12px;white-space:nowrap;">sikhrpa.org/trauma-safety.html</div>
+                </div>
+                """,
+        },
+    ]
+
+    # Attach slides dynamically onto post_08
     post_08 = {
         "number": 8,
         "slug": "post-08-bilingual-range-trauma-stop-the-bleed",
@@ -270,254 +599,7 @@ def get_posts_7_to_12() -> list[dict]:
             "'Do you carry a stocked IFAK on the outside of your range bag?' "
             "(Options: 'Yes — 6/6 ready!' / 'Building mine this week!') + Link sticker to https://sikhrpa.org/trauma-safety.html."
         ),
-        "slides": [
-            {
-                "filename": "slide-01-cover.png",
-                "width": 1080,
-                "height": 1350,
-                "theme": "trauma",
-                "pill_text": "Life-Saving First Aid",
-                "pill_class": "pill-red",
-                "slide_label": "01 / 06",
-                "footer_url": "sikhrpa.org/trauma-safety.html",
-                "footer_right": "SWIPE →",
-                "body_html": """
-                <div class="eyebrow" style="color:#f87171;">Bilingual Range Trauma Awareness</div>
-                <h1 class="h1-hero">Range Trauma &amp; <span class="gold">Stop the Bleed</span></h1>
-                <div class="pa-banner">
-                  <div class="pa-text-lg">ਰੇਂਜ ਟਰਾਮਾ, ਟੂਰਨੀਕੇਟ ਨਿਯਮ, IFAK ਚੈੱਕਲਿਸਟ ਅਤੇ ੯੧੧ ਐਮਰਜੈਂਸੀ ਗਾਈਡ</div>
-                </div>
-                <p class="lead">
-                  Every responsible range participant should know how to control massive bleeding, audit an
-                  <strong style="color:#fff;">Individual First Aid Kit (IFAK)</strong>, and dispatch 911 to a remote outdoor range.
-                </p>
-                <div class="stat-row">
-                  <div class="stat-box" style="border-color:rgba(248,113,113,0.45);">
-                    <div class="stat-val" style="color:#fca5a5;">911 First</div>
-                    <div class="stat-lbl">Cease Fire &amp; Call</div>
-                  </div>
-                  <div class="stat-box">
-                    <div class="stat-val">4 Rules</div>
-                    <div class="stat-lbl">EN + ਪੰਜਾਬੀ TQ</div>
-                  </div>
-                  <div class="stat-box">
-                    <div class="stat-val">6 Items</div>
-                    <div class="stat-lbl">Range IFAK Audit</div>
-                  </div>
-                </div>
-                <div class="disclaimer-note">
-                  <strong>Educational Awareness Only:</strong> Not medical advice. In any emergency dial 911 immediately. Take a formal hands-on ACS Stop the Bleed® or Red Cross course.
-                </div>
-                """,
-            },
-            {
-                "filename": "slide-02-three-steps.png",
-                "width": 1080,
-                "height": 1350,
-                "theme": "trauma",
-                "pill_text": "Immediate Response",
-                "pill_class": "pill-red",
-                "slide_label": "02 / 06",
-                "footer_url": "sikhrpa.org/trauma-safety.html",
-                "footer_right": "SWIPE →",
-                "body_html": """
-                <div class="eyebrow" style="color:#f87171;">First 60 Seconds • Stop the Bleed ABCs</div>
-                <h2 class="h1-lg">3 Immediate Steps in a <span class="gold">Range Trauma Emergency</span></h2>
-                <div class="stack" style="gap:18px;margin-top:4px;">
-                  <div class="card card-red row" style="padding:24px;">
-                    <div class="num-badge num-badge-red">1</div>
-                    <div class="stack-sm">
-                      <div class="h3-title">Ensure Safety &amp; Call 911</div>
-                      <div class="pa-text-sm" style="font-size:20px;">ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਰੇਂਜ ਖਾਲੀ ਕਰੋ ਅਤੇ ੯੧੧ ਮਿਲਾਓ</div>
-                      <p class="body-sm">Shout <strong>"CEASE FIRE!"</strong> Unload and secure all firearms before approaching. Assign one person to call 911 immediately.</p>
-                    </div>
-                  </div>
-                  <div class="card card-gold row" style="padding:24px;">
-                    <div class="num-badge">2</div>
-                    <div class="stack-sm">
-                      <div class="h3-title">Find the Source of Bleeding</div>
-                      <div class="pa-text-sm" style="font-size:20px;">ਖੂਨ ਵਹਿਣ ਵਾਲੀ ਥਾਂ ਦੀ ਜਾਂਚ ਕਰੋ</div>
-                      <p class="body-sm">Expose the wound using trauma shears. Identify bright arterial spurting, pooling blood, or rapidly blood-soaked clothing.</p>
-                    </div>
-                  </div>
-                  <div class="card card-blue row" style="padding:24px;">
-                    <div class="num-badge num-badge-blue">3</div>
-                    <div class="stack-sm">
-                      <div class="h3-title">Compress: Tourniquet or Wound Packing</div>
-                      <div class="pa-text-sm" style="font-size:20px;">ਦਬਾਓ: ਟੂਰਨੀਕੇਟ ਜਾਂ ਗੌਜ਼ ਨਾਲ ਪੈਕਿੰਗ</div>
-                      <p class="body-sm">Arms &amp; legs: apply a CoTCCC tourniquet 2–3" above wound. Neck, groin, or armpit: pack deeply with gauze &amp; hold continuous bodyweight pressure.</p>
-                    </div>
-                  </div>
-                </div>
-                """,
-            },
-            {
-                "filename": "slide-03-tourniquet-rules.png",
-                "width": 1080,
-                "height": 1350,
-                "theme": "trauma",
-                "pill_text": "CoTCCC Approved",
-                "pill_class": "pill-red",
-                "slide_label": "03 / 06",
-                "footer_url": "sikhrpa.org/trauma-safety.html",
-                "footer_right": "SWIPE →",
-                "body_html": f"""
-                <div class="eyebrow" style="color:#f87171;">Extremity Bleeding • ਟੂਰਨੀਕੇਟ ਲਗਾਉਣ ਦੇ ੪ ਲਾਜ਼ਮੀ ਨਿਯਮ</div>
-                <h2 class="h2-title">4 Mandatory <span class="gold">Tourniquet Rules</span></h2>
-                <div class="diagram-wrap" style="padding:12px 16px;">
-                  {svg_tourniquet_diagram()}
-                </div>
-                <div class="grid-2" style="gap:14px;">
-                  <div class="card stack-sm" style="padding:16px 18px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;">1. PLACEMENT (HIGH &amp; TIGHT)</div>
-                    <p class="body-sm" style="font-size:16.5px;">2–3" above wound (or highest on limb). <strong>Never over knee or elbow joint.</strong></p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਜ਼ਖ਼ਮ ਤੋਂ ੨-੩ ਇੰਚ ਉੱਪਰ ਲਗਾਓ। ਜੋੜ ਉੱਤੇ ਨਾ ਲਗਾਓ।</div>
-                  </div>
-                  <div class="card stack-sm" style="padding:16px 18px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;">2. PULL STRAP MAX TIGHT</div>
-                    <p class="body-sm" style="font-size:16.5px;">Pull Velcro fully tight <strong>before</strong> twisting windlass — slack straps fail.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਰੌਡ ਘੁਮਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਬੈਲਟ ਪੂਰੀ ਤਾਕਤ ਨਾਲ ਕੱਸੋ।</div>
-                  </div>
-                  <div class="card stack-sm" style="padding:16px 18px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;">3. TWIST UNTIL BLEEDING STOPS</div>
-                    <p class="body-sm" style="font-size:16.5px;">Twist windlass until bright spurting stops completely, then lock in clip.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਖੂਨ ਬੰਦ ਹੋਣ ਤੱਕ ਰੌਡ ਘੁਮਾਓ ਅਤੇ ਲਾਕ ਕਰੋ।</div>
-                  </div>
-                  <div class="card card-red stack-sm" style="padding:16px 18px;">
-                    <div class="red-lt" style="font-size:15px;font-weight:900;">4. WRITE TIME &amp; NEVER LOOSEN</div>
-                    <p class="body-sm" style="font-size:16.5px;">Mark time (e.g. T: 14:15). Only hospital doctors remove it.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਸਮਾਂ ਲਿਖੋ। ਕਦੇ ਵੀ ਖੁਦ ਢਿੱਲਾ ਨਾ ਕਰੋ।</div>
-                  </div>
-                </div>
-                <div class="disclaimer-note" style="font-size:14.5px;">
-                  <strong>Warning:</strong> Avoid counterfeit generic tourniquets — they snap under load. Carry authentic CoTCCC-approved brands only (CAT Gen 7, SOFTT-W, SAM XT).
-                </div>
-                """,
-            },
-            {
-                "filename": "slide-04-junctional-chest-hypothermia.png",
-                "width": 1080,
-                "height": 1350,
-                "theme": "trauma",
-                "pill_text": "Beyond Extremities",
-                "pill_class": "pill-red",
-                "slide_label": "04 / 06",
-                "footer_url": "sikhrpa.org/trauma-safety.html",
-                "footer_right": "SWIPE →",
-                "body_html": """
-                <div class="eyebrow" style="color:#f87171;">Complete Trauma Awareness</div>
-                <h2 class="h1-lg">Junctional Packing, <span class="gold">Chest Seals &amp; Warmth</span></h2>
-                <div class="stack" style="gap:16px;">
-                  <div class="card card-gold stack-sm" style="padding:20px 24px;">
-                    <div class="row" style="justify-content:space-between;">
-                      <div class="h3-title" style="font-size:25px;">1. Junctional Wound Packing (Groin, Armpit, Neck)</div>
-                      <span class="pill" style="font-size:12.5px;padding:4px 12px;">Never Pack Chest/Abdomen</span>
-                    </div>
-                    <p class="body-sm">Push hemostatic (QuikClot) or sterile gauze deeply against the bleeding vessel and lean continuous bodyweight pressure for <strong>3+ min (hemostatic)</strong> or <strong>10 min (plain gauze)</strong>.</p>
-                    <div class="pa-text-sm" style="font-size:17px;">ਗੌਜ਼ ਨੂੰ ਜ਼ਖ਼ਮ ਦੇ ਅੰਦਰ ਤੱਕ ਭਰੋ ਅਤੇ ਸਰੀਰ ਦਾ ਪੂਰਾ ਭਾਰ ਪਾ ਕੇ ਦਬਾ ਕੇ ਰੱਖੋ।</div>
-                  </div>
-                  <div class="card card-blue stack-sm" style="padding:20px 24px;">
-                    <div class="h3-title" style="font-size:25px;">2. Vented Chest Seals (Entry &amp; Exit Wounds)</div>
-                    <p class="body-sm">Wipe blood/sweat and apply a <strong>vented chest seal</strong> (HyFin / Halo) on exhale. <strong>Always roll and check the back</strong> for an exit wound and seal it too!</p>
-                    <div class="pa-text-sm" style="font-size:17px;">ਮਰੀਜ਼ ਦੀ ਪਿੱਠ ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ! ਜੇ ਗੋਲੀ ਪਾਰ ਹੋਈ ਹੈ, ਤਾਂ ਪਿੱਛੇ ਵੀ ਦੂਜੀ ਚੈਸਟ ਸੀਲ ਲਗਾਓ।</div>
-                  </div>
-                  <div class="card card-red stack-sm" style="padding:20px 24px;">
-                    <div class="h3-title" style="font-size:25px;">3. Prevent Hypothermia (The Lethal Triad)</div>
-                    <p class="body-sm">Even a 2°F body-temp drop stops blood from clotting. Insulate the patient off cold ground and wrap in a <strong>Mylar space blanket</strong> — even on hot 90°F summer days.</p>
-                    <div class="pa-text-sm" style="font-size:17px;">ਮਰੀਜ਼ ਨੂੰ ਠੰਢੀ ਜ਼ਮੀਨ ਤੋਂ ਬਚਾਓ ਅਤੇ ਐਮਰਜੈਂਸੀ ਫੋਇਲ ਸ਼ੀਟ ਨਾਲ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲਪੇਟੋ।</div>
-                  </div>
-                </div>
-                """,
-            },
-            {
-                "filename": "slide-05-ifak-audit.png",
-                "width": 1080,
-                "height": 1350,
-                "theme": "trauma",
-                "pill_text": "Range Bag Readiness",
-                "pill_class": "pill-red",
-                "slide_label": "05 / 06",
-                "footer_url": "sikhrpa.org/trauma-safety.html",
-                "footer_right": "SWIPE →",
-                "body_html": """
-                <div class="eyebrow" style="color:#f87171;">Equipment Audit • ਰੇਂਜ ਬੈਗ ਟਰਾਮਾ ਕਿੱਟ ਚੈੱਕਲਿਸਟ</div>
-                <h2 class="h1-lg">6-Item Range Bag <span class="gold">IFAK Checklist</span></h2>
-                <p class="body-sm">Mount your Individual First Aid Kit on the <strong>outside</strong> of your range bag — staged and ready for 1-handed access:</p>
-                <div class="grid-2" style="gap:14px;">
-                  <div class="card card-red stack-sm" style="padding:18px 20px;">
-                    <div class="red-lt" style="font-size:15px;font-weight:900;">1. CoTCCC TOURNIQUET</div>
-                    <p class="body-sm" style="font-size:16.5px;">Authentic CAT Gen 7 or SOFTT-W, <strong>unwrapped out of plastic</strong> &amp; pre-staged.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਅਸਲੀ ਟੂਰਨੀਕੇਟ (ਪਲਾਸਟਿਕ ਤੋਂ ਬਾਹਰ)</div>
-                  </div>
-                  <div class="card card-gold stack-sm" style="padding:18px 20px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;">2. HEMOSTATIC Z-FOLD GAUZE</div>
-                    <p class="body-sm" style="font-size:16.5px;">QuikClot / Combat Gauze (kaolin-impregnated) for deep junctional packing.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਖੂਨ ਜਮਾਉਣ ਵਾਲੀ ਗੌਜ਼</div>
-                  </div>
-                  <div class="card card-blue stack-sm" style="padding:18px 20px;">
-                    <div class="blue-lt" style="font-size:15px;font-weight:900;">3. VENTED CHEST SEAL TWIN PACK</div>
-                    <p class="body-sm" style="font-size:16.5px;">HyFin or Halo twin pack (2 seals for both entry &amp; exit torso wounds).</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਚੈਸਟ ਸੀਲ ਜੋੜਾ (ਅੱਗੇ ਤੇ ਪਿੱਛੇ ਲਈ)</div>
-                  </div>
-                  <div class="card stack-sm" style="padding:18px 20px;">
-                    <div class="emerald" style="font-size:15px;font-weight:900;">4. PRESSURE DRESSING</div>
-                    <p class="body-sm" style="font-size:16.5px;">4" or 6" Israeli / Emergency Bandage to sustain firm direct pressure.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਪ੍ਰੈਸ਼ਰ ਪੱਟੀ (ਇਜ਼ਰਾਈਲੀ ਬੈਂਡੇਜ)</div>
-                  </div>
-                  <div class="card stack-sm" style="padding:18px 20px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;">5. 7.25" TRAUMA SHEARS</div>
-                    <p class="body-sm" style="font-size:16.5px;">Heavy-duty medical shears to rapidly cut denim, leather, and jackets.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਮੋਟੇ ਕੱਪੜੇ ਕੱਟਣ ਵਾਲੀ ਕੈਂਚੀ</div>
-                  </div>
-                  <div class="card stack-sm" style="padding:18px 20px;">
-                    <div class="blue-lt" style="font-size:15px;font-weight:900;">6. MYLAR BLANKET + NITRILE GLOVES</div>
-                    <p class="body-sm" style="font-size:16.5px;">Retains 90% body heat to fight shock + 2 pairs heavy nitrile gloves.</p>
-                    <div class="pa-text-sm" style="font-size:15.5px;">ਐਮਰਜੈਂਸੀ ਸ਼ੀਟ ਅਤੇ ਦਸਤਾਨੇ</div>
-                  </div>
-                </div>
-                """,
-            },
-            {
-                "filename": "slide-06-911-dispatch-script.png",
-                "width": 1080,
-                "height": 1350,
-                "theme": "trauma",
-                "pill_text": "Remote Range 911 Script",
-                "pill_class": "pill-red",
-                "slide_label": "06 / 06",
-                "footer_url": "sikhrpa.org/trauma-safety.html",
-                "footer_right": "SAVE & SHARE",
-                "body_html": """
-                <div class="eyebrow" style="color:#f87171;">Outdoor &amp; BLM Ranges • ਦੂਰ-ਦੁਰਾਡੇ ਰੇਂਜਾਂ 'ਤੇ ੯੧੧ ਕਾਲ</div>
-                <h2 class="h1-lg">Emergency <span class="gold">911 Range Dispatch Script</span></h2>
-                <p class="body-sm">
-                  Many California outdoor ranges and BLM sites have no street address. Write your GPS coordinates on a card BEFORE shooting:
-                </p>
-                <div class="card card-red" style="padding:26px 28px;border-width:2.5px;">
-                  <div class="red-lt" style="font-size:15px;font-weight:900;letter-spacing:0.1em;margin-bottom:10px;">VERBATIM 911 DISPATCH SCRIPT</div>
-                  <p style="font-size:23px;line-height:1.48;font-weight:700;color:#ffffff;">
-                    "This is an emergency. We have a firearm trauma injury at <span class="gold">[Range Name]</span>.
-                    Our exact GPS coordinates are <span class="gold">[Latitude, Longitude]</span>.
-                    Gate access code is <span class="gold">[Gate Code]</span>.
-                    Patient has <span class="gold">[Condition / TQ Applied]</span>.
-                    Firearm is unloaded and secured. We need an ambulance and medevac on standby."
-                  </p>
-                </div>
-                <div class="card card-gold" style="padding:18px 24px;">
-                  <div style="font-size:19px;font-weight:800;color:#fef3c7;">
-                    💡 Pro-Tip: Send one person immediately to the main highway entrance gate to flag down and guide paramedics directly to your firing lane.
-                  </div>
-                </div>
-                <div class="cta-box" style="padding:18px 24px;">
-                  <div>
-                    <div style="font-size:21px;font-weight:900;color:#fff;">Interactive IFAK Auditor + GPS Script Tool</div>
-                    <div class="pa-text-sm" style="margin-top:2px;">ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ!</div>
-                  </div>
-                  <div class="url-chip" style="font-size:18px;">sikhrpa.org/trauma-safety.html</div>
-                </div>
-                """,
-            },
-        ],
+        "slides": post_08_slides,
     }
 
     # =========================================================================
