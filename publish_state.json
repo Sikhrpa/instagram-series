@@ -96,9 +96,9 @@
   "post-09": {
     "slug": "post-09-how-to-zero-optics",
     "scheduled_at_iso": "2026-12-19T10:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-19T18:05:31.320660+00:00",
+    "ig_media_id": "18102885023307484",
     "story_media_id": null,
     "preview_sent_at": "2026-12-17T20:55:15.955451+00:00"
   },
