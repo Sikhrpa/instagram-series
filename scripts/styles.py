@@ -1069,6 +1069,134 @@ html, body {
   line-height: 1.38;
   color: #334155;
 }
+
+/* ==========================================================================
+   POST-10 SCOPED SHAHEEDI MUSEUM ART THEME
+   ========================================================================== */
+.canvas.theme-shaheedi.frame-post10 {
+  padding: 32px 48px 28px 48px;
+}
+
+.canvas.theme-shaheedi.frame-post10 .slide-header {
+  padding-bottom: 14px;
+}
+
+.canvas.theme-shaheedi.frame-post10 .slide-body {
+  justify-content: center;
+  gap: 22px;
+  padding: 14px 0;
+}
+
+.canvas.theme-shaheedi.frame-post10 .slide-footer {
+  padding-top: 14px;
+}
+
+.frame-post10 .p10-art-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 158, 11, 0.48);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(254, 243, 199, 0.08);
+  background: #090e1a;
+  flex-shrink: 0;
+}
+
+.frame-post10 .p10-art-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 14, 26, 0) 64%, rgba(9, 14, 26, 0.68) 100%);
+  pointer-events: none;
+}
+
+.frame-post10 .p10-art-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(9, 14, 26, 0.78);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.frame-post10 .p10-portrait-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame-post10 .p10-portrait-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #090e1a;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.35);
+  flex-shrink: 0;
+}
+
+.frame-post10 .p10-portrait-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 14, 26, 0) 64%, rgba(9, 14, 26, 0.68) 100%);
+  pointer-events: none;
+}
+
+.frame-post10 .p10-portrait-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.frame-post10 .p10-museum-split {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.frame-post10 .p10-museum-plate {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 158, 11, 0.52);
+  background: #090e1a;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+  display: flex;
+  flex-direction: column;
+}
+
+.frame-post10 .p10-museum-img {
+  width: 100%;
+  display: block;
+  object-fit: contain;
+  background: #090e1a;
+  flex: 1;
+  min-height: 0;
+}
+
+.frame-post10 .p10-museum-caption {
+  padding: 10px 14px;
+  background: rgba(9, 14, 26, 0.96);
+  border-top: 1px solid rgba(245, 158, 11, 0.34);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fde68a;
+  text-transform: uppercase;
+  line-height: 1.38;
+  text-align: center;
+}
 """
 
 

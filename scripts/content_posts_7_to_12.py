@@ -881,6 +881,14 @@ def get_posts_7_to_12() -> list[dict]:
         ],
     }
 
+    p10_cover = _load_asset_data_uri("assets/post-10/slide-01-guru-four-sons.jpg")
+    p10_chamkaur = _load_asset_data_uri("assets/post-10/slide-02a-chamkaur-sahib.jpg")
+    p10_fatehgarh = _load_asset_data_uri("assets/post-10/slide-02b-fatehgarh-sahib.jpg")
+    p10_miri_piri = _load_asset_data_uri("assets/post-10/slide-03-guru-hargobind-c1820.jpg")
+    p10_sant_sipahi = _load_asset_data_uri("assets/post-10/slide-04-guru-gobind-singh-c1835.jpg")
+    p10_zafarnama = _load_asset_data_uri("assets/post-10/slide-05-zafarnama-1765-folio.jpg")
+    p10_stewardship = _load_asset_data_uri("assets/post-10/slide-06-harmandir-sahib-night.jpg")
+
     # =========================================================================
     # POST 10 — Tue, Dec 22, 2026 (Shaheedi Week) • 12:00 PM PST • 6-Slide Carousel
     # =========================================================================
@@ -931,26 +939,35 @@ def get_posts_7_to_12() -> list[dict]:
                 "width": 1080,
                 "height": 1350,
                 "theme": "shaheedi",
+                "frame_variant": "frame-post10",
                 "pill_text": "Shaheedi Week • Poh",
                 "slide_label": "01 / 06",
                 "footer_url": "sikhrpa.org/heritage.html",
                 "footer_right": "SWIPE →",
                 "body_html": f"""
-                <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;">
-                  <div class="eyebrow">In Solemn Remembrance • December 1704</div>
-                  <h1 class="h1-hero" style="font-size:58px;">Miri-Piri &amp; <span class="gold">Sikh Martial Heritage</span></h1>
-                  {svg_dignified_divider()}
-                  <p class="lead" style="max-width:840px;color:#e2e8f0;">
-                    Honoring the supreme sacrifice of the <strong style="color:#fef3c7;">Chaar Sahibzaade</strong> and
-                    <strong style="color:#fef3c7;">Mata Gujri Ji</strong> — and reflecting on the enduring Sikh ethic of
-                    spiritual humility, moral restraint, and responsible stewardship.
-                  </p>
-                  <div class="pa-banner" style="width:100%;max-width:860px;text-align:center;border-left-width:1px;border-top:3px solid #d97706;">
-                    <div class="gurmukhi-serif" style="font-size:29px;font-weight:700;color:#fef3c7;">
+                <div style="display:grid;grid-template-columns:1fr 465px;gap:28px;align-items:center;">
+                  <div style="display:flex;flex-direction:column;gap:18px;">
+                    <div class="eyebrow" style="font-size:15px;white-space:nowrap;">In Solemn Remembrance • December 1704</div>
+                    <h1 class="h1-hero" style="font-size:52px;line-height:1.08;">Miri-Piri &amp; <span class="gold">Sikh Martial Heritage</span></h1>
+                    {svg_dignified_divider()}
+                    <p class="lead" style="font-size:22px;line-height:1.46;color:#e2e8f0;">
+                      Honoring the supreme sacrifice of the <strong style="color:#fef3c7;">Chaar Sahibzaade</strong> and
+                      <strong style="color:#fef3c7;">Mata Gujri Ji</strong> — and reflecting on the enduring Sikh ethic of
+                      spiritual humility, moral restraint, and responsible stewardship.
+                    </p>
+                  </div>
+                  <div class="p10-museum-plate">
+                    <img src="{p10_cover}" alt="Historical mid-19th century painting of Guru Gobind Singh Ji with his four sons, the Chaar Sahibzaade, Government Museum and Art Gallery Chandigarh" style="width:100%;height:545px;object-fit:cover;display:block;" />
+                    <div class="p10-museum-caption">Guru Gobind Singh Ji &amp; Chaar Sahibzaade<br/>Mid-19th C. • Govt. Museum, Chandigarh (Public Domain)</div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
+                  <div class="pa-banner" style="width:100%;text-align:center;border-left-width:1px;border-top:3px solid #d97706;padding:20px 26px;">
+                    <div class="gurmukhi-serif" style="font-size:27px;font-weight:700;color:#fef3c7;">
                       ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਲਾਸਾਨੀ ਸ਼ਹਾਦਤ ਨੂੰ ਕੋਟਿ-ਕੋਟਿ ਪ੍ਰਣਾਮ
                     </div>
                   </div>
-                  <div style="font-size:18px;letter-spacing:0.1em;text-transform:uppercase;color:#94a3b8;font-weight:700;margin-top:8px;">
+                  <div style="font-size:17px;letter-spacing:0.1em;text-transform:uppercase;color:#94a3b8;font-weight:700;">
                     Educational Curriculum • IRC § 501(c)(3) Public Charity
                   </div>
                 </div>
@@ -961,33 +978,50 @@ def get_posts_7_to_12() -> list[dict]:
                 "width": 1080,
                 "height": 1350,
                 "theme": "shaheedi",
+                "frame_variant": "frame-post10",
                 "pill_text": "Shaheedi Week Tribute",
                 "slide_label": "02 / 06",
                 "footer_url": "sikhrpa.org/heritage.html",
                 "footer_right": "SWIPE →",
                 "body_html": f"""
-                <div class="eyebrow">Remembering Poh 1704</div>
-                <h2 class="h1-lg">The <span class="gold">Chaar Sahibzaade</span> &amp; Mata Gujri Ji</h2>
-                <p class="body-text">
-                  In the freezing winter of December 1704, the four young sons of Guru Gobind Singh Ji and their grandmother
-                  chose truth, conscience, and compassion over submission to tyranny.
-                </p>
-                <div class="grid-2" style="gap:18px;margin-top:4px;">
-                  <div class="card card-gold stack-sm" style="padding:26px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;letter-spacing:0.08em;">CHAMKAUR SAHIB • VADE SAHIBZAADE</div>
-                    <div class="h3-title" style="font-size:27px;">Baba Ajit Singh Ji &amp;<br/>Baba Jujhar Singh Ji</div>
-                    <p class="body-sm">Stood steadfast with serene courage and selfless duty to shield the Sangats and uphold justice against overwhelming odds.</p>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="eyebrow">Remembering Poh 1704</div>
+                  <h2 class="h1-lg" style="font-size:48px;">The <span class="gold">Chaar Sahibzaade</span> &amp; Mata Gujri Ji</h2>
+                  <p class="body-text" style="font-size:21px;line-height:1.42;">
+                    In the freezing winter of December 1704, the four young sons of Guru Gobind Singh Ji and their grandmother
+                    chose truth, conscience, and compassion over submission to tyranny.
+                  </p>
+                </div>
+                <div class="grid-2" style="gap:20px;">
+                  <div class="card card-gold p10-portrait-card">
+                    <div class="p10-portrait-wrap">
+                      <img src="{p10_chamkaur}" alt="Gurdwara Sri Katalgarh Sahib in Chamkaur Sahib, Punjab" style="width:100%;height:365px;object-fit:cover;object-position:center 45%;display:block;" />
+                      <div class="p10-art-badge" style="font-size:11px;padding:4px 10px;">Katalgarh Sahib • Ms Sarah Welch (CC BY-SA 4.0)</div>
+                    </div>
+                    <div class="p10-portrait-body" style="padding:22px 24px 26px;">
+                      <div class="gold" style="font-size:14px;font-weight:900;letter-spacing:0.08em;">CHAMKAUR SAHIB • VADE SAHIBZAADE</div>
+                      <div class="h3-title" style="font-size:26px;">Baba Ajit Singh Ji &amp;<br/>Baba Jujhar Singh Ji</div>
+                      <p class="body-sm" style="font-size:18.5px;line-height:1.42;">Stood steadfast with serene courage and selfless duty to shield the Sangats and uphold justice against overwhelming odds.</p>
+                    </div>
                   </div>
-                  <div class="card card-gold stack-sm" style="padding:26px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;letter-spacing:0.08em;">SIRHIND • CHHOTE SAHIBZAADE</div>
-                    <div class="h3-title" style="font-size:27px;">Baba Zorawar Singh Ji,<br/>Baba Fateh Singh Ji &amp; Mata Gujri Ji</div>
-                    <p class="body-sm">Endured the freezing Thanda Burj with calm prayer and unshakable faith — proving true strength is moral, never cruel.</p>
+                  <div class="card card-gold p10-portrait-card">
+                    <div class="p10-portrait-wrap">
+                      <img src="{p10_fatehgarh}" alt="Gurdwara Fatehgarh Sahib in Sirhind, Punjab" style="width:100%;height:365px;object-fit:cover;object-position:center 52%;display:block;" />
+                      <div class="p10-art-badge" style="font-size:11px;padding:4px 10px;">Fatehgarh Sahib • Kuldeepburjbhalaike (CC BY-SA 4.0)</div>
+                    </div>
+                    <div class="p10-portrait-body" style="padding:22px 24px 26px;">
+                      <div class="gold" style="font-size:14px;font-weight:900;letter-spacing:0.08em;">SIRHIND • CHHOTE SAHIBZAADE</div>
+                      <div class="h3-title" style="font-size:26px;">Baba Zorawar Singh Ji,<br/>Baba Fateh Singh Ji &amp; Mata Gujri Ji</div>
+                      <p class="body-sm" style="font-size:18.5px;line-height:1.42;">Endured the freezing Thanda Burj with calm prayer and unshakable faith — proving true strength is moral, never cruel.</p>
+                    </div>
                   </div>
                 </div>
-                <div style="display:flex;justify-content:center;margin-top:6px;">{svg_dignified_divider()}</div>
-                <p class="body-sm" style="text-align:center;color:#cbd5e1;">
-                  Their memory calls every generation to live with humility, discipline, and courage in defense of the vulnerable.
-                </p>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+                  {svg_dignified_divider()}
+                  <p class="body-sm" style="text-align:center;color:#cbd5e1;font-size:20px;">
+                    Their memory calls every generation to live with humility, discipline, and courage in defense of the vulnerable.
+                  </p>
+                </div>
                 """,
             },
             {
@@ -995,31 +1029,40 @@ def get_posts_7_to_12() -> list[dict]:
                 "width": 1080,
                 "height": 1350,
                 "theme": "shaheedi",
+                "frame_variant": "frame-post10",
                 "pill_text": "1606 CE • Foundational Principle",
                 "slide_label": "03 / 06",
                 "footer_url": "sikhrpa.org/heritage.html",
                 "footer_right": "SWIPE →",
-                "body_html": """
-                <div class="eyebrow">1606 CE • Guru Hargobind Sahib Ji</div>
-                <h2 class="h1-lg"><span class="gold">Miri &amp; Piri:</span> Spiritual &amp; Civic Balance</h2>
-                <p class="lead">
-                  Following the martyrdom of Guru Arjan Dev Ji, the Sixth Guru established the doctrine of two inseparable responsibilities:
-                </p>
-                <div class="grid-2" style="gap:20px;">
-                  <div class="card card-blue stack-sm" style="padding:28px;">
-                    <div class="blue-lt" style="font-size:16px;font-weight:900;letter-spacing:0.1em;">PIRI • SPIRITUAL SOVEREIGNTY</div>
-                    <div class="h3-title">Humility &amp; Moral Clarity</div>
-                    <p class="body-text">Compassion, spiritual remembrance, ethical restraint, and unwavering respect for the sanctity of every human life.</p>
+                "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="eyebrow">1606 CE • Guru Hargobind Sahib Ji</div>
+                  <h2 class="h1-lg" style="font-size:46px;"><span class="gold">Miri &amp; Piri:</span> Spiritual &amp; Civic Balance</h2>
+                  <p class="lead" style="font-size:21px;line-height:1.38;">
+                    Following the martyrdom of Guru Arjan Dev Ji, the Sixth Guru established the doctrine of two inseparable responsibilities:
+                  </p>
+                </div>
+                <div class="p10-museum-split" style="grid-template-columns:430px 1fr;">
+                  <div class="p10-museum-plate">
+                    <img class="p10-museum-img" src="{p10_miri_piri}" alt="Historical painting of Sri Guru Hargobind Sahib Ji circa 1800 to 1840 from the Royal Collection Trust" style="height:550px;" />
+                    <div class="p10-museum-caption">Guru Hargobind Sahib Ji • c. 1800–1840<br/>Royal Collection Trust (Public Domain)</div>
                   </div>
-                  <div class="card card-gold stack-sm" style="padding:28px;">
-                    <div class="gold" style="font-size:16px;font-weight:900;letter-spacing:0.1em;">MIRI • TEMPORAL DUTY</div>
-                    <div class="h3-title">Civic Stewardship &amp; Protection</div>
-                    <p class="body-text">Active responsibility to stand up for justice, safeguard the innocent, and refuse apathy in the face of harm.</p>
+                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+                    <div class="card card-blue stack-sm" style="flex:1;justify-content:center;padding:24px 26px;">
+                      <div class="blue-lt" style="font-size:15px;font-weight:900;letter-spacing:0.1em;">PIRI • SPIRITUAL SOVEREIGNTY</div>
+                      <div class="h3-title" style="font-size:28px;">Humility &amp; Moral Clarity</div>
+                      <p class="body-text" style="font-size:20px;line-height:1.42;">Compassion, spiritual remembrance, ethical restraint, and unwavering respect for the sanctity of every human life.</p>
+                    </div>
+                    <div class="card card-gold stack-sm" style="flex:1;justify-content:center;padding:24px 26px;">
+                      <div class="gold" style="font-size:15px;font-weight:900;letter-spacing:0.1em;">MIRI • TEMPORAL DUTY</div>
+                      <div class="h3-title" style="font-size:28px;">Civic Stewardship &amp; Protection</div>
+                      <p class="body-text" style="font-size:20px;line-height:1.42;">Active responsibility to stand up for justice, safeguard the innocent, and refuse apathy in the face of harm.</p>
+                    </div>
                   </div>
                 </div>
-                <div class="card" style="padding:22px 26px;border-left:5px solid #d97706;">
-                  <div class="gold" style="font-size:15px;font-weight:900;letter-spacing:0.08em;">MODERN CIVIC APPLICATION</div>
-                  <p class="body-text" style="margin-top:6px;">
+                <div class="card" style="padding:20px 24px;border-left:5px solid #d97706;">
+                  <div class="gold" style="font-size:14.5px;font-weight:900;letter-spacing:0.08em;">MODERN CIVIC APPLICATION</div>
+                  <p class="body-text" style="margin-top:6px;font-size:19.5px;line-height:1.4;">
                     Capability without moral and spiritual restraint fails its purpose. Discipline, patience, and humility must always precede strength.
                   </p>
                 </div>
@@ -1030,34 +1073,43 @@ def get_posts_7_to_12() -> list[dict]:
                 "width": 1080,
                 "height": 1350,
                 "theme": "shaheedi",
+                "frame_variant": "frame-post10",
                 "pill_text": "1699 CE • Sant-Sipahi",
                 "slide_label": "04 / 06",
                 "footer_url": "sikhrpa.org/heritage.html",
                 "footer_right": "SWIPE →",
-                "body_html": """
-                <div class="eyebrow">1699 CE • Guru Gobind Singh Ji</div>
-                <h2 class="h1-lg">The <span class="gold">Sant-Sipahi</span> Ideal &amp; Shastar Reverence</h2>
-                <div class="stack" style="gap:18px;">
-                  <div class="card card-gold stack-sm" style="padding:26px;">
-                    <div class="h3-title">Saint-Soldier (Sant-Sipahi)</div>
-                    <p class="body-text">
-                      Formalized at Vaisakhi 1699, the Saint-Soldier unites inward equanimity (<em>Sant</em>) with outward readiness (<em>Sipahi</em>).
-                      Responsibility is never driven by anger, hatred, or bravado — only by disciplined duty (<em>Dharma</em>).
-                    </p>
+                "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="eyebrow">1699 CE • Guru Gobind Singh Ji</div>
+                  <h2 class="h1-lg" style="font-size:44px;">The <span class="gold">Sant-Sipahi</span> Ideal &amp; Shastar Reverence</h2>
+                </div>
+                <div class="p10-museum-split" style="grid-template-columns:435px 1fr;">
+                  <div class="p10-museum-plate">
+                    <img class="p10-museum-img" src="{p10_sant_sipahi}" alt="Historical equestrian painting of Sri Guru Gobind Singh Ji attended by a Nihang, attributed to Ram Chand, Patiala circa 1830 to 1850" style="height:565px;" />
+                    <div class="p10-museum-caption">Guru Gobind Singh Ji • Patiala, c. 1830–1850<br/>Attributed to Ram Chand (Public Domain)</div>
                   </div>
-                  <div class="card card-blue stack-sm" style="padding:26px;">
-                    <div class="h3-title">Reverence &amp; Precision (Shastar Vidya)</div>
-                    <p class="body-text">
-                      Sikh tradition treats instruments of defense with solemn respect. Frivolous display, reckless handling,
-                      or negligent home storage contradict centuries of reverence and careful discipline.
-                    </p>
+                  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+                    <div class="card card-gold stack-sm" style="flex:1;justify-content:center;padding:24px 26px;">
+                      <div class="h3-title" style="font-size:27px;">Saint-Soldier (Sant-Sipahi)</div>
+                      <p class="body-text" style="font-size:20px;line-height:1.42;">
+                        Formalized at Vaisakhi 1699, the Saint-Soldier unites inward equanimity (<em>Sant</em>) with outward readiness (<em>Sipahi</em>).
+                        Responsibility is never driven by anger, hatred, or bravado — only by disciplined duty (<em>Dharma</em>).
+                      </p>
+                    </div>
+                    <div class="card card-blue stack-sm" style="flex:1;justify-content:center;padding:24px 26px;">
+                      <div class="h3-title" style="font-size:27px;">Reverence &amp; Precision (Shastar Vidya)</div>
+                      <p class="body-text" style="font-size:20px;line-height:1.42;">
+                        Sikh tradition treats instruments of defense with solemn respect. Frivolous display, reckless handling,
+                        or negligent home storage contradict centuries of reverence and careful discipline.
+                      </p>
+                    </div>
                   </div>
-                  <div class="card stack-sm" style="padding:22px 26px;">
-                    <div class="gold" style="font-size:15px;font-weight:900;letter-spacing:0.08em;">TEMPERANCE &amp; LAW</div>
-                    <p class="body-sm">
-                      Emotional calm, de-escalation maturity, clean maintenance, and locked storage are the authentic contemporary expressions of this heritage.
-                    </p>
-                  </div>
+                </div>
+                <div class="card stack-sm" style="padding:18px 24px;gap:6px;">
+                  <div class="gold" style="font-size:14.5px;font-weight:900;letter-spacing:0.08em;">TEMPERANCE &amp; LAW</div>
+                  <p class="body-sm" style="font-size:19px;line-height:1.4;">
+                    Emotional calm, de-escalation maturity, clean maintenance, and locked storage are the authentic contemporary expressions of this heritage.
+                  </p>
                 </div>
                 """,
             },
@@ -1066,29 +1118,38 @@ def get_posts_7_to_12() -> list[dict]:
                 "width": 1080,
                 "height": 1350,
                 "theme": "shaheedi",
+                "frame_variant": "frame-post10",
                 "pill_text": "Zafarnama • Verse 22",
                 "slide_label": "05 / 06",
                 "footer_url": "sikhrpa.org/heritage.html",
                 "footer_right": "SWIPE →",
                 "body_html": f"""
-                <div class="eyebrow">Sri Dasam Granth • Zafarnama (Epistle of Victory)</div>
-                <h2 class="h2-title">The Ethic of <span class="gold">Last Resort &amp; Restraint</span></h2>
-                <div class="card card-gold" style="padding:32px 34px;text-align:center;">
-                  <div class="gurmukhi-serif" style="font-size:34px;font-weight:700;color:#fef3c7;">
-                    ਚੁ ਕਾਰ ਅਜ਼ ਹਮਹ ਹੀਲਤੇ ਦਰ ਗੁਜ਼ਸ਼ਤ ॥<br/>
-                    ਹਲਾਲ ਅਸਤ ਬੁਰਦਨ ਬ ਸ਼ਮਸ਼ੀਰ ਦਸਤ ॥੨੨॥
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="eyebrow">Sri Dasam Granth • Zafarnama (Epistle of Victory)</div>
+                  <h2 class="h2-title" style="font-size:44px;">The Ethic of <span class="gold">Last Resort &amp; Restraint</span></h2>
+                </div>
+                <div class="p10-museum-split" style="grid-template-columns:405px 1fr;">
+                  <div class="p10-museum-plate">
+                    <img class="p10-museum-img" src="{p10_zafarnama}" alt="1765 illuminated Patna Missal Dasam Granth manuscript folio showing the opening verses of the Zafarnama including Verse 22" style="height:525px;" />
+                    <div class="p10-museum-caption">1765 Illuminated &ldquo;Patna Missal&rdquo;<br/>Zafarnama Folio (Public Domain)</div>
                   </div>
-                  <div style="font-size:19px;font-style:italic;color:#fbbf24;margin-top:16px;font-weight:600;">
-                    "Chu kar az hameh heelate dar guzasht, halal ast burdan ba shamsheer dast."
+                  <div class="card card-gold" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px 26px;">
+                    <div class="gurmukhi-serif" style="font-size:25px;font-weight:700;color:#fef3c7;line-height:1.68;">
+                      ਚੁ ਕਾਰ ਅਜ਼ ਹਮਹ ਹੀਲਤੇ ਦਰ ਗੁਜ਼ਸ਼ਤ ॥<br/>
+                      ਹਲਾਲ ਅਸਤ ਬੁਰਦਨ ਬ ਸ਼ਮਸ਼ੀਰ ਦਸਤ ॥੨੨॥
+                    </div>
+                    <div style="font-size:17.5px;font-style:italic;color:#fbbf24;margin-top:16px;font-weight:600;line-height:1.45;">
+                      "Chu kar az hameh heelate dar guzasht, halal ast burdan ba shamsheer dast."
+                    </div>
+                    <div style="display:flex;justify-content:center;margin:18px 0;">{svg_dignified_divider()}</div>
+                    <p style="font-size:21.5px;line-height:1.45;color:#f8fafc;font-weight:600;">
+                      "When all other peaceful avenues have been exhausted and every remedy has failed, only then is it righteous to take up the sword."
+                    </p>
                   </div>
-                  <div style="display:flex;justify-content:center;margin:18px 0;">{svg_dignified_divider()}</div>
-                  <p style="font-size:24px;line-height:1.45;color:#f8fafc;font-weight:600;">
-                    "When all other peaceful avenues have been exhausted and every remedy has failed, only then is it righteous to take up the sword."
-                  </p>
                 </div>
                 <div class="card card-blue" style="padding:20px 26px;">
-                  <div class="blue-lt" style="font-size:15px;font-weight:900;letter-spacing:0.08em;">MODERN LEGAL PARALLEL (CALCRIM 3470 &amp; CA PC § 417)</div>
-                  <p class="body-sm" style="margin-top:6px;">
+                  <div class="blue-lt" style="font-size:14.5px;font-weight:900;letter-spacing:0.08em;">MODERN LEGAL PARALLEL (CALCRIM 3470 &amp; CA PC § 417)</div>
+                  <p class="body-sm" style="margin-top:6px;font-size:19px;line-height:1.4;">
                     Both timeless Sikh ethics and California law strictly uphold de-escalation first: force is never justified in anger, vanity, or personal disputes, and brandishing is a serious crime.
                   </p>
                 </div>
@@ -1099,42 +1160,49 @@ def get_posts_7_to_12() -> list[dict]:
                 "width": 1080,
                 "height": 1350,
                 "theme": "shaheedi",
+                "frame_variant": "frame-post10",
                 "pill_text": "Living the Legacy",
                 "slide_label": "06 / 06",
                 "footer_url": "sikhrpa.org/heritage.html",
                 "footer_right": "SAVE & SHARE",
-                "body_html": """
-                <div class="eyebrow">Bridging History &amp; Modern Stewardship</div>
-                <h2 class="h1-lg">How We Honor This <span class="gold">Legacy Today</span></h2>
-                <div class="stack" style="gap:16px;">
-                  <div class="card card-gold row" style="padding:22px 24px;">
+                "body_html": f"""
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="eyebrow">Bridging History &amp; Modern Stewardship</div>
+                  <h2 class="h1-lg" style="font-size:46px;">How We Honor This <span class="gold">Legacy Today</span></h2>
+                </div>
+                <div class="p10-art-frame">
+                  <img src="{p10_stewardship}" alt="Sri Harmandir Sahib (Golden Temple) illuminated at night reflecting over the Amrit Sarovar in Amritsar, Punjab" style="width:100%;height:425px;object-fit:cover;object-position:center 36%;display:block;" />
+                  <div class="p10-art-badge" style="font-size:11.5px;padding:4px 11px;">Sri Harmandir Sahib, Amritsar • Photo: shankar s. (CC BY 2.0)</div>
+                </div>
+                <div class="stack" style="gap:12px;">
+                  <div class="card card-gold row" style="padding:16px 20px;">
                     <span class="icon-gold">1</span>
                     <div>
-                      <div class="h3-title" style="font-size:25px;">Protect Every Child &amp; Household</div>
-                      <p class="body-sm">Securing every firearm in a CA DOJ-approved safe or lockbox (PC § 25100) honors the core duty to protect the vulnerable.</p>
+                      <div class="h3-title" style="font-size:23px;">Protect Every Child &amp; Household</div>
+                      <p class="body-sm" style="font-size:17.5px;line-height:1.36;">Securing every firearm in a CA DOJ-approved safe or lockbox (PC § 25100) honors the core duty to protect the vulnerable.</p>
                     </div>
                   </div>
-                  <div class="card card-blue row" style="padding:22px 24px;">
+                  <div class="card card-blue row" style="padding:16px 20px;">
                     <span class="icon-ok">2</span>
                     <div>
-                      <div class="h3-title" style="font-size:25px;">Practice De-Escalation &amp; Humility</div>
-                      <p class="body-sm">Resolve disputes with calm patience, obey all California statutes, and model exemplary civic conduct.</p>
+                      <div class="h3-title" style="font-size:23px;">Practice De-Escalation &amp; Humility</div>
+                      <p class="body-sm" style="font-size:17.5px;line-height:1.36;">Resolve disputes with calm patience, obey all California statutes, and model exemplary civic conduct.</p>
                     </div>
                   </div>
-                  <div class="card row" style="padding:22px 24px;">
+                  <div class="card row" style="padding:16px 20px;">
                     <span class="icon-gold">3</span>
                     <div>
-                      <div class="h3-title" style="font-size:25px;">Serve the Sangat Through Education</div>
-                      <p class="body-sm">Share bilingual safety literacy, safe storage awareness, and Stop the Bleed skills with our wider community.</p>
+                      <div class="h3-title" style="font-size:23px;">Serve the Sangat Through Education</div>
+                      <p class="body-sm" style="font-size:17.5px;line-height:1.36;">Share bilingual safety literacy, safe storage awareness, and Stop the Bleed skills with our wider community.</p>
                     </div>
                   </div>
                 </div>
-                <div class="cta-box" style="padding:20px 26px;">
+                <div class="cta-box" style="padding:18px 24px;">
                   <div>
-                    <div class="pa-text-md" style="font-size:24px;">ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ!</div>
-                    <div style="font-size:17px;color:#cbd5e1;font-weight:700;">Stay Safe, Be Responsible! • Read full curriculum</div>
+                    <div class="pa-text-md" style="font-size:23px;">ਸੁਰੱਖਿਅਤ ਰਹੋ, ਜ਼ਿੰਮੇਵਾਰ ਬਣੋ!</div>
+                    <div style="font-size:16.5px;color:#cbd5e1;font-weight:700;">Stay Safe, Be Responsible! • Read full curriculum</div>
                   </div>
-                  <div class="url-chip" style="font-size:18px;">sikhrpa.org/heritage.html</div>
+                  <div class="url-chip" style="font-size:18px;padding:12px 20px;">sikhrpa.org/heritage.html</div>
                 </div>
                 """,
             },
