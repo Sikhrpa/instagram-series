@@ -105,9 +105,9 @@
   "post-10": {
     "slug": "post-10-miri-piri-shaheedi-week",
     "scheduled_at_iso": "2026-12-22T12:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-22T22:17:04.463324+00:00",
+    "ig_media_id": "18127731647289649",
     "story_media_id": null,
     "preview_sent_at": "2026-12-20T20:26:07.843032+00:00"
   },
