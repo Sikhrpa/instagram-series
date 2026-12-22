@@ -117,7 +117,8 @@
     "status": "pending",
     "published_at": null,
     "ig_media_id": null,
-    "story_media_id": null
+    "story_media_id": null,
+    "preview_sent_at": "2026-12-22T21:48:58.499149+00:00"
   },
   "post-12": {
     "slug": "post-12-year-end-501c3-giving-appeal",
