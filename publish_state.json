@@ -114,10 +114,10 @@
   "post-11": {
     "slug": "post-11-host-2027-gurdwara-workshop",
     "scheduled_at_iso": "2026-12-24T16:00:00-08:00",
-    "status": "pending",
-    "published_at": null,
-    "ig_media_id": null,
-    "story_media_id": null,
+    "status": "published",
+    "published_at": "2026-12-25T09:19:45.342433+00:00",
+    "ig_media_id": "18142433272733084",
+    "story_media_id": "18227189707353393",
     "preview_sent_at": "2026-12-22T21:48:58.499149+00:00"
   },
   "post-12": {
